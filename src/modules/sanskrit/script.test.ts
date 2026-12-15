@@ -12,6 +12,8 @@ describe("script helpers", () => {
     expect(isIastCharset("dharmaḥ | 1")).toBe(true);
     expect(isIastCharset("योग")).toBe(false);
     expect(isIastCharset("shri@")).toBe(false);
+    expect(isIastCharset("praüga")).toBe(true);
+    expect(isIastCharset("kr" + String.fromCodePoint(0x325) + "ta")).toBe(true);
   });
 
   it("normalizes to NFC and trims", () => {

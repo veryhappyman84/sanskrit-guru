@@ -5,10 +5,11 @@ export type ScriptId = "devanagari" | "iast";
 export const SCRIPTS: readonly ScriptId[] = ["devanagari", "iast"] as const;
 
 /** Unicode Devanagari block U+0900–U+097F. */
-const DEVANAGARI_RE = /[ऀ-ॿ]/u;
+const DEVANAGARI_RE = /[\u0900-\u097F]/u;
 
 /** Characters allowed in IAST besides basic Latin letters. */
-const IAST_DIACRITICS = "āīūṛṝḷḹṅñṭḍṇśṣṃṁḥ̐";
+// Includes diaeresis (ï, ü) for hiatus, combining candrabindu (U+0310) and ISO 15919 ring below (U+0325).
+const IAST_DIACRITICS = "āīūṛṝḷḹṅñṭḍṇśṣṃṁḥïü\u0310\u0325\u0304’";
 const IAST_RE = new RegExp(
   `^[a-z${IAST_DIACRITICS}\\s'|.,;:!?\\-0-9()"]*$`,
   "u",
