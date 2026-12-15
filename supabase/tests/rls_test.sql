@@ -52,8 +52,10 @@ grant execute on all functions in schema t to anon, authenticated, service_role;
 \set N3  '''00000000-0000-0000-0000-0000000000e3'''
 
 -- ---------------------------------------------------------------------------
--- Fixtures (as migration owner = privileged)
+-- Fixtures. Server writes need a reason (app.change_reason). Since the server can no
+-- longer verify or publish, verified fixtures are produced by reviewer R1 in a session.
 -- ---------------------------------------------------------------------------
+select set_config('app.change_reason', 'test fixtures', false);
 insert into auth.users (id) values (:A), (:B), (:R1), (:R2), (:ADM), (:N1), (:N2), (:N3);
 insert into public.profiles (id, display_name, role) values
   (:A, 'Learner A', 'learner'), (:B, 'Learner B', 'learner'),
@@ -62,31 +64,44 @@ insert into public.content_sources (id, slug, kind, authors, title, license, lic
   ('20000000-0000-0000-0000-000000000001', 'whitney-sanskrit-grammar', 'grammar', array['W. D. Whitney'],
    'Sanskrit Grammar', 'public-domain', 'author died 1894');
 insert into public.courses (id, slug, level, order_index, title) values
-  ('10000000-0000-0000-0000-000000000001', 'devanagari', 'foundation', 1, '{"en":"Devanagari","ru":"Деванагари"}');
--- Verified + published lesson and an unverified draft (reviewed by R1, authored by nobody)
-insert into public.lessons (id, course_id, slug, order_index, title, validation_status, reviewed_by, reviewed_at, published)
-values ('30000000-0000-0000-0000-000000000001', '10000000-0000-0000-0000-000000000001', 'vowels', 1,
-        '{"en":"Vowels","ru":"Гласные"}', 'verified', :R1, now(), true);
-insert into public.lessons (id, course_id, slug, order_index, title)
-values ('30000000-0000-0000-0000-000000000002', '10000000-0000-0000-0000-000000000001', 'draft', 2,
-        '{"en":"Draft","ru":"Черновик"}');
-insert into public.glyphs (id, devanagari, iast, category, order_index, validation_status, reviewed_by, reviewed_at)
-values ('40000000-0000-0000-0000-000000000001', 'अ', 'a', 'vowel', 1, 'verified', :R1, now()),
-       ('40000000-0000-0000-0000-000000000002', 'आ', 'ā', 'vowel', 2, 'unverified', null, null);
-insert into public.vocabulary (id, lemma_devanagari, lemma_iast, gloss, part_of_speech, validation_status, reviewed_by, reviewed_at)
-values ('50000000-0000-0000-0000-000000000001', 'योग', 'yoga', '{"en":"yoga","ru":"йога"}', 'noun', 'verified', :R1, now()),
-       ('50000000-0000-0000-0000-000000000002', 'धर्म', 'dharma', '{"en":"dharma","ru":"дхарма"}', 'noun', 'unverified', null, null);
+  ('10000000-0000-0000-0000-000000000001', 'devanagari', 'foundation', 1, '{"en":"Devanagari","ru":"Деванагари"}'),
+  ('10000000-0000-0000-0000-000000000002', 'grammar', 'beginner', 2, '{"en":"Grammar","ru":"Грамматика"}');
+insert into public.lessons (id, course_id, slug, order_index, title) values
+  ('30000000-0000-0000-0000-000000000001', '10000000-0000-0000-0000-000000000001', 'vowels', 1, '{"en":"Vowels","ru":"Гласные"}'),
+  ('30000000-0000-0000-0000-000000000002', '10000000-0000-0000-0000-000000000001', 'draft', 2, '{"en":"Draft","ru":"Черновик"}'),
+  ('30000000-0000-0000-0000-000000000003', '10000000-0000-0000-0000-000000000001', 'consonants', 3, '{"en":"Consonants","ru":"Согласные"}'),
+  ('30000000-0000-0000-0000-000000000004', '10000000-0000-0000-0000-000000000001', 'signs', 4, '{"en":"Signs","ru":"Знаки"}');
+insert into public.glyphs (id, devanagari, iast, category, order_index) values
+  ('40000000-0000-0000-0000-000000000001', 'अ', 'a', 'vowel', 1),
+  ('40000000-0000-0000-0000-000000000002', 'आ', 'ā', 'vowel', 2);
+insert into public.vocabulary (id, lemma_devanagari, lemma_iast, gloss, part_of_speech) values
+  ('50000000-0000-0000-0000-000000000001', 'योग', 'yoga', '{"en":"yoga","ru":"йога"}', 'noun'),
+  ('50000000-0000-0000-0000-000000000002', 'धर्म', 'dharma', '{"en":"dharma","ru":"дхарма"}', 'noun');
 insert into public.texts (id, slug, title, source_id, license, license_note)
 values ('60000000-0000-0000-0000-000000000001', 'sample', '{"en":"Sample","ru":"Пример"}',
         '20000000-0000-0000-0000-000000000001', 'public-domain', 'test');
-insert into public.text_passages (id, text_id, ref, order_index, devanagari, iast, source_id, validation_status, reviewed_by, reviewed_at)
+insert into public.text_passages (id, text_id, ref, order_index, devanagari, iast, source_id)
 values ('70000000-0000-0000-0000-000000000001', '60000000-0000-0000-0000-000000000001', '1.1', 1, 'नमः', 'namaḥ',
-        '20000000-0000-0000-0000-000000000001', 'verified', :R1, now());
+        '20000000-0000-0000-0000-000000000001');
 insert into public.ai_generations (id, user_id, provider, model, purpose, output) values
   ('80000000-0000-0000-0000-000000000001', :A, 'mock', 'mock-1', 'explanation', 'text A'),
-  ('80000000-0000-0000-0000-000000000002', :B, 'mock', 'mock-1', 'explanation', 'text B');
+  ('80000000-0000-0000-0000-000000000002', :B, 'mock', 'mock-1', 'explanation', 'text B'),
+  ('80000000-0000-0000-0000-000000000003', :B, 'mock', 'mock-1', 'explanation', 'text C');
 insert into public.lesson_progress (user_id, lesson_id, state, score)
 values (:B, '30000000-0000-0000-0000-000000000001', 'completed', 80);
+
+set role authenticated;
+select set_config('request.jwt.claim.sub', :R1, false);
+update public.lessons set validation_status = 'verified'
+  where slug in ('vowels', 'consonants', 'signs');
+update public.lessons set published = true where slug in ('vowels', 'consonants', 'signs');
+update public.glyphs set validation_status = 'verified' where devanagari = 'अ';
+update public.vocabulary set validation_status = 'verified' where lemma_iast = 'yoga';
+update public.text_passages set validation_status = 'verified' where ref = '1.1';
+reset role;
+select set_config('request.jwt.claim.sub', '', false);
+select t.ok((select count(*) from public.lessons where published and validation_status = 'verified' and reviewed_by = :R1) = 3,
+  'FIX-01 fixtures verified and published by reviewer session');
 
 -- =====================================================================
 -- A-001  Profiles
@@ -161,34 +176,68 @@ select t.ok((select display_name from public.profiles where id = :B) = 'Learner 
 -- =====================================================================
 -- A-002  Review integrity
 -- =====================================================================
--- Constraints / privileged writes
+
+-- CHECK constraints hold on their own (triggers disabled for these four checks only).
+alter table public.lessons disable trigger a_review_guard;
 select t.expect_error($$insert into public.lessons (course_id, slug, order_index, title, validation_status)
-  values ('10000000-0000-0000-0000-000000000001', 'x1', 9, '{"en":"x","ru":"x"}', 'verified')$$, '23514',
-  'A002-01 verified without reviewer is rejected (even for the server)');
-select t.expect_error(format($$insert into public.lessons (course_id, slug, order_index, title, validation_status, reviewed_by, reviewed_at)
-  values ('10000000-0000-0000-0000-000000000001', 'x2', 9, '{"en":"x","ru":"x"}', 'verified', %L, now())$$, :A), '23514',
-  'A002-02 reviewed_by must hold the reviewer role');
+  values ('10000000-0000-0000-0000-000000000001', 'c1', 9, '{"en":"x","ru":"x"}', 'verified')$$, '23514',
+  'A002-01 CHECK: verified requires reviewer and timestamp');
 select t.expect_error($$insert into public.lessons (course_id, slug, order_index, title, published)
-  values ('10000000-0000-0000-0000-000000000001', 'x3', 9, '{"en":"x","ru":"x"}', true)$$, '23514',
-  'A002-03 unverified lesson cannot be published');
+  values ('10000000-0000-0000-0000-000000000001', 'c2', 9, '{"en":"x","ru":"x"}', true)$$, '23514',
+  'A002-02 CHECK: publication requires verification');
 select t.expect_error($$insert into public.lessons (course_id, slug, order_index, title, origin)
-  values ('10000000-0000-0000-0000-000000000001', 'x4', 9, '{"en":"x","ru":"x"}', 'public_domain')$$, '23514',
-  'A002-04 public-domain material requires a source');
+  values ('10000000-0000-0000-0000-000000000001', 'c3', 9, '{"en":"x","ru":"x"}', 'public_domain')$$, '23514',
+  'A002-03 CHECK: public-domain material requires a source');
 select t.expect_error(format($$insert into public.lessons (course_id, slug, order_index, title, authored_by, validation_status, reviewed_by, reviewed_at)
-  values ('10000000-0000-0000-0000-000000000001', 'x5', 9, '{"en":"x","ru":"x"}', %L, 'verified', %L, now())$$, :R1, :R1), '42501',
-  'A002-05 author cannot be the reviewer (even for the server)');
+  values ('10000000-0000-0000-0000-000000000001', 'c4', 9, '{"en":"x","ru":"x"}', %L, 'verified', %L, now())$$, :R1, :R1), '23514',
+  'A002-04 CHECK: author cannot be the reviewer');
+alter table public.lessons enable trigger a_review_guard;
+
+-- Owner decision 1: the server can never verify, reject or publish, and cannot impersonate a reviewer.
+select t.expect_error(format($$insert into public.lessons (course_id, slug, order_index, title, validation_status, reviewed_by, reviewed_at)
+  values ('10000000-0000-0000-0000-000000000001', 's1', 9, '{"en":"x","ru":"x"}', 'verified', %L, now())$$, :R1), '42501',
+  'A002-05 server cannot create verified content (with a real reviewer id)');
+select t.expect_error($$insert into public.lessons (course_id, slug, order_index, title, published)
+  values ('10000000-0000-0000-0000-000000000001', 's2', 9, '{"en":"x","ru":"x"}', true)$$, '42501',
+  'A002-06 server cannot create published content');
+select t.expect_error(format($$update public.lessons set validation_status = 'verified', reviewed_by = %L, reviewed_at = now()
+  where slug = 'draft'$$, :R2), '42501',
+  'A002-07 server cannot verify by passing a reviewer id');
+select t.expect_error($$update public.lessons set validation_status = 'rejected' where slug = 'draft'$$, '42501',
+  'A002-08 server cannot reject');
+select set_config('app.on_behalf_of', :R2, false);
+select t.expect_error($$update public.lessons set validation_status = 'verified' where slug = 'draft'$$, '42501',
+  'A002-09 server acting on behalf of a reviewer still cannot verify');
+select set_config('app.on_behalf_of', '', false);
+set role service_role;
+select set_config('request.jwt.claim.sub', :R2, false);
+select t.expect_error($$update public.lessons set validation_status = 'verified' where slug = 'draft'$$, '42501',
+  'A002-10 service_role with a forged JWT subject cannot verify');
+select set_config('request.jwt.claim.sub', '', false);
+select t.expect_error($$update public.ai_generations set validation_status = 'verified'
+  where id = '80000000-0000-0000-0000-000000000003'$$, '42501',
+  'A002-12 server (e.g. an AI pipeline) cannot verify AI output');
+reset role;
+select t.expect_error(format($$update public.lessons set reviewed_by = %L where slug = 'vowels'$$, :R2), '42501',
+  'A002-13 server cannot rewrite the reviewer of verified content');
+select t.expect_error($$update public.lessons set published = true where slug = 'draft'$$, '42501',
+  'A002-14 server cannot publish');
+select t.ok(t.affected($$update public.lessons set published = false where slug = 'signs'$$) = 1,
+  'A002-15 server may unpublish (a negative decision)');
+select t.ok((select validation_status = 'verified' and reviewed_by = :R1 and not published from public.lessons where slug = 'signs'),
+  'A002-16 unpublishing keeps the human review record');
 
 -- Learners
 set role authenticated;
 select set_config('request.jwt.claim.sub', :A, false);
-select t.ok((select count(*) from public.lessons) = 1, 'A002-06 learner sees only published verified lessons');
+select t.ok((select count(*) from public.lessons) = 2, 'A002-17 learner sees only published verified lessons');
 select t.expect_error($$insert into public.lessons (course_id, slug, order_index, title)
   values ('10000000-0000-0000-0000-000000000001', 'l1', 9, '{"en":"x","ru":"x"}')$$, '42501',
-  'A002-07 learner cannot create lessons');
+  'A002-18 learner cannot create lessons');
 select t.ok(t.affected($$update public.lessons set title = '{"en":"h","ru":"h"}'$$) = 0,
-  'A002-08 learner cannot edit lessons (0 rows)');
+  'A002-19 learner cannot edit lessons (0 rows)');
 select t.ok(t.affected($$update public.lessons set validation_status = 'unverified', published = false$$) = 0,
-  'A002-09 learner cannot change review status (0 rows)');
+  'A002-20 learner cannot change review status (0 rows)');
 reset role;
 
 -- Reviewer workflow
@@ -196,147 +245,229 @@ set role authenticated;
 select set_config('request.jwt.claim.sub', :R1, false);
 select t.expect_error($$insert into public.lessons (course_id, slug, order_index, title, validation_status)
   values ('10000000-0000-0000-0000-000000000001', 'r1', 9, '{"en":"x","ru":"x"}', 'verified')$$, '42501',
-  'A002-10 reviewer cannot create content as verified');
-select t.expect_error($$insert into public.lessons (course_id, slug, order_index, title, published)
-  values ('10000000-0000-0000-0000-000000000001', 'r2', 9, '{"en":"x","ru":"x"}', true)$$, '42501',
-  'A002-11 reviewer cannot create content as published');
-insert into public.lessons (id, course_id, slug, order_index, title, authored_by, revision)
-  values ('30000000-0000-0000-0000-0000000000f1', '10000000-0000-0000-0000-000000000001', 'new', 3,
-          '{"en":"New","ru":"Новый"}', :R2, 42);
+  'A002-21 reviewer cannot create content as verified');
+insert into public.lessons (id, course_id, slug, order_index, title, authored_by, last_edited_by, revision)
+  values ('30000000-0000-0000-0000-0000000000f1', '10000000-0000-0000-0000-000000000001', 'new', 5,
+          '{"en":"New","ru":"Новый"}', :R2, :R2, 42);
 select t.ok((select authored_by = :R1 and last_edited_by = :R1 and revision = 1 and validation_status = 'unverified'
              from public.lessons where slug = 'new'),
-  'A002-12 author/editor forced to caller, revision starts at 1');
+  'A002-22 author/editor forced to the session user; revision starts at 1');
 select t.expect_error($$update public.lessons set validation_status = 'verified' where slug = 'new'$$, '42501',
-  'A002-13 author cannot verify own lesson');
+  'A002-23 author cannot verify own lesson');
 select t.expect_error(format($$update public.lessons set authored_by = %L where slug = 'new'$$, :R2), '42501',
-  'A002-14 authored_by cannot be reassigned by clients');
+  'A002-24 clients cannot reassign authorship');
 
 select set_config('request.jwt.claim.sub', :R2, false);
-update public.lessons set validation_status = 'verified', reviewed_by = :ADM, reviewed_at = '2000-01-01'
-  where slug = 'new';
+update public.lessons set validation_status = 'verified', reviewed_by = :ADM, reviewed_at = '2000-01-01' where slug = 'new';
 select t.ok((select reviewed_by = :R2 and reviewed_at > now() - interval '1 hour' and validation_status = 'verified'
              from public.lessons where slug = 'new'),
-  'A002-15 reviewer identity and timestamp are set by the DB (forgery ignored)');
+  'A002-25 reviewer identity and time come from the session (forged values ignored)');
 update public.lessons set published = true where slug = 'new';
 select t.ok((select published and reviewed_by = :R2 from public.lessons where slug = 'new'),
-  'A002-16 reviewer publishes verified lesson; review record kept');
-update public.lessons set revision = 99 where slug = 'new';
-select t.ok((select revision = 1 from public.lessons where slug = 'new'),
-  'A002-17 revision cannot be set manually');
-
+  'A002-26 reviewer publishes; review record kept');
+update public.lessons set revision = 99, last_edited_by = :ADM where slug = 'new';
+select t.ok((select revision = 1 and last_edited_by = :R1 from public.lessons where slug = 'new'),
+  'A002-27 revision and last_edited_by cannot be set directly');
 update public.lessons set body = '{"blocks":["edited"]}' where slug = 'new';
 select t.ok((select validation_status = 'unverified' and not published and reviewed_by is null and reviewed_at is null
-                    and revision = 2 and last_edited_by = :R2
-             from public.lessons where slug = 'new'),
-  'A002-18 editing verified+published content resets review, unpublishes, bumps revision');
-update public.lessons set body = '{"blocks":["edit 2"]}', validation_status = 'verified', published = true
-  where slug = 'new';
+                    and revision = 2 and last_edited_by = :R2 from public.lessons where slug = 'new'),
+  'A002-28 editing verified+published content resets review and publication, bumps revision');
+update public.lessons set body = '{"blocks":["edit 2"]}', validation_status = 'verified', published = true where slug = 'new';
 select t.ok((select validation_status = 'unverified' and not published and revision = 3 from public.lessons where slug = 'new'),
-  'A002-19 edit + verify in one statement still ends unverified');
+  'A002-29 edit + verify in one statement still ends unverified');
 select t.expect_error($$update public.lessons set validation_status = 'verified' where slug = 'new'$$, '42501',
-  'A002-20 last editor cannot verify the edit');
+  'A002-30 last editor cannot verify');
 select set_config('request.jwt.claim.sub', :R1, false);
 select t.expect_error($$update public.lessons set validation_status = 'verified' where slug = 'new'$$, '42501',
-  'A002-21 original author still cannot verify');
+  'A002-31 original author cannot verify');
 select set_config('request.jwt.claim.sub', :ADM, false);
 update public.lessons set validation_status = 'verified' where slug = 'new';
 select t.ok((select validation_status = 'verified' and reviewed_by = :ADM from public.lessons where slug = 'new'),
-  'A002-22 independent reviewer (admin) verifies');
-update public.lessons set published = true where slug = 'new';
+  'A002-32 independent reviewer (admin) verifies');
 update public.lessons set validation_status = 'in_review' where slug = 'new';
 select t.ok((select validation_status = 'in_review' and not published and reviewed_by is null from public.lessons where slug = 'new'),
-  'A002-23 moving back to in_review clears reviewer and unpublishes');
-reset role;
-
--- Server edits are also not allowed to keep verified status
-set role service_role;
-select set_config('request.jwt.claim.sub', '', false);
-update public.lessons set title = '{"en":"Vowels!","ru":"Гласные!"}' where slug = 'vowels';
-select t.ok((select validation_status = 'unverified' and not published and revision = 2 from public.lessons where slug = 'vowels'),
-  'A002-24 server-side edit of verified content also resets review');
-update public.lessons set validation_status = 'verified', reviewed_by = :R1, reviewed_at = now() where slug = 'vowels';
-update public.lessons set published = true where slug = 'vowels';
+  'A002-33 back to in_review clears reviewer and unpublishes');
 reset role;
 
 -- Glyphs, vocabulary, passages
 set role anon;
+select set_config('request.jwt.claim.sub', '', false);
 select t.ok((select count(*) from public.glyphs) = 1 and (select count(*) from public.vocabulary) = 1
             and (select count(*) from public.text_passages) = 1,
-  'A002-25 anon sees only verified glyphs, vocabulary and passages');
+  'A002-34 anon sees only verified glyphs, vocabulary and passages');
 reset role;
 set role authenticated;
 select set_config('request.jwt.claim.sub', :A, false);
 select t.ok(t.affected($$update public.glyphs set validation_status = 'verified'$$) = 0
             and t.affected($$update public.vocabulary set gloss = '{"en":"x","ru":"x"}'$$) = 0,
-  'A002-26 learner cannot edit or verify glyphs/vocabulary');
+  'A002-35 learner cannot edit or verify glyphs/vocabulary');
 select set_config('request.jwt.claim.sub', :R2, false);
 update public.glyphs set iast = 'a' where devanagari = 'अ';
 select t.ok((select validation_status = 'verified' and revision = 1 from public.glyphs where devanagari = 'अ'),
-  'A002-27 no-op update keeps verified status');
+  'A002-36 no-op update keeps verified status');
 update public.glyphs set notes = '{"en":"edited"}' where devanagari = 'अ';
 update public.vocabulary set gloss = '{"en":"union","ru":"союз"}' where lemma_iast = 'yoga';
 update public.text_passages set translation = '{"en":"salutation"}' where ref = '1.1';
 select t.ok((select validation_status from public.glyphs where devanagari = 'अ') = 'unverified'
             and (select validation_status from public.vocabulary where lemma_iast = 'yoga') = 'unverified'
             and (select validation_status from public.text_passages where ref = '1.1') = 'unverified',
-  'A002-28 edits reset verified glyphs, vocabulary and passages');
+  'A002-37 edits reset verified glyphs, vocabulary and passages');
 select set_config('request.jwt.claim.sub', :R1, false);
 update public.vocabulary set validation_status = 'rejected', review_note = 'gloss too narrow' where lemma_iast = 'yoga';
 select t.ok((select validation_status = 'rejected' and reviewed_by = :R1 from public.vocabulary where lemma_iast = 'yoga'),
-  'A002-29 rejection records reviewer identity');
+  'A002-38 rejection records reviewer identity');
 reset role;
 
 -- AI generations
 set role authenticated;
 select set_config('request.jwt.claim.sub', :A, false);
-select t.ok((select count(*) from public.ai_generations) = 1, 'A002-30 learner sees only own AI generations');
+select t.ok((select count(*) from public.ai_generations) = 1, 'A002-39 learner sees only own AI generations');
 select t.ok(t.affected($$update public.ai_generations set validation_status = 'verified'$$) = 0,
-  'A002-31 learner cannot verify AI output (0 rows)');
+  'A002-40 learner cannot verify AI output (0 rows)');
 select set_config('request.jwt.claim.sub', :R1, false);
 select t.expect_error($$update public.ai_generations set output = 'changed'$$, '42501',
-  'A002-32 reviewer cannot change AI output (column privilege)');
+  'A002-41 reviewer cannot change AI output (column privilege)');
 update public.ai_generations set validation_status = 'verified', review_note = 'ok'
   where id = '80000000-0000-0000-0000-000000000001';
 select t.ok((select validation_status = 'verified' and reviewed_by = :R1 and reviewed_at is not null
              from public.ai_generations where id = '80000000-0000-0000-0000-000000000001'),
-  'A002-33 reviewer verifies AI output; identity recorded');
+  'A002-42 human reviewer verifies AI output; identity recorded');
 reset role;
+select set_config('request.jwt.claim.sub', '', false);
 select t.expect_error($$update public.ai_generations set output = 'server change'
   where id = '80000000-0000-0000-0000-000000000002'$$, '42501',
-  'A002-34 AI output is immutable even for the server');
-
--- AI cross-checks do not verify anything (owner decision 4)
+  'A002-43 AI output is immutable even for the server');
 insert into public.ai_cross_checks (target_table, target_id, target_revision, provider, model, verdict)
 values ('ai_generations', '80000000-0000-0000-0000-000000000002', 1, 'mock', 'mock-1', 'agrees');
 select t.ok((select validation_status = 'unverified' from public.ai_generations
              where id = '80000000-0000-0000-0000-000000000002'),
-  'A002-35 an AI cross-check leaves status unverified');
+  'A002-44 an AI cross-check leaves status unverified');
 set role authenticated;
 select set_config('request.jwt.claim.sub', :A, false);
-select t.ok((select count(*) from public.ai_cross_checks) = 0, 'A002-36 learners cannot read cross-checks');
-reset role;
+select t.ok((select count(*) from public.ai_cross_checks) = 0, 'A002-45 learners cannot read cross-checks');
 
--- Learner progress
-set role authenticated;
-select set_config('request.jwt.claim.sub', :A, false);
-select t.ok((select count(*) from public.lesson_progress) = 0, 'A002-37 learner cannot see others'' progress');
+-- Learner data
+select t.ok((select count(*) from public.lesson_progress) = 0, 'A002-46 learner cannot see others'' progress');
 select t.expect_error(format($$insert into public.lesson_progress (user_id, lesson_id, state)
   values (%L, '30000000-0000-0000-0000-000000000001', 'in_progress')$$, :B), '42501',
-  'A002-38 learner cannot write others'' progress');
+  'A002-47 learner cannot write others'' progress');
 select t.ok(t.affected($$insert into public.lesson_progress (user_id, lesson_id, state)
   values (auth.uid(), '30000000-0000-0000-0000-000000000001', 'in_progress')$$) = 1,
-  'A002-39 learner writes own progress');
+  'A002-48 learner writes own progress');
 select t.expect_error($$insert into public.xp_events (user_id, amount, reason) values (auth.uid(), 1000, 'cheat')$$, '42501',
-  'A002-40 learner cannot award themselves XP');
+  'A002-49 learner cannot award themselves XP');
 reset role;
+
+-- =====================================================================
+-- SRV  Server-side edits and attribution (owner decision 2)
+-- =====================================================================
+select set_config('request.jwt.claim.sub', '', false);
+select set_config('app.on_behalf_of', '', false);
+select set_config('app.change_reason', '', false);
+select t.expect_error($$update public.lessons set body = '{"x":1}' where slug = 'consonants'$$, '23514',
+  'SRV-01 server writes without a reason are rejected');
+select set_config('app.change_reason', 'bulk import fix', false);
+update public.lessons set body = '{"blocks":["system edit"]}', last_edited_by = :ADM where slug = 'consonants';
+select t.ok((select validation_status = 'unverified' and not published and reviewed_by is null and revision = 2
+                    and last_edited_by is null from public.lessons where slug = 'consonants'),
+  'SRV-02 system edit: review and publication reset, revision bumped, last_edited_by NULL (forgery ignored)');
+select t.ok((select initiator_type = 'system' and changed_by is null and reason = 'bulk import fix'
+                    and change_kind = 'content' and 'body' = any (changed_fields)
+             from public.content_revisions
+             where row_id = '30000000-0000-0000-0000-000000000003' and revision = 2 and change_kind = 'content'),
+  'SRV-03 history records initiator=system, reason, operation kind and changed fields');
+
+select set_config('app.on_behalf_of', :R2, false);
+select set_config('app.change_reason', 'editor request #12', false);
+update public.lessons set body = '{"blocks":["edit on behalf of R2"]}' where slug = 'consonants';
+select set_config('app.on_behalf_of', '', false);
+select t.ok((select last_edited_by = :R2 and revision = 3 from public.lessons where slug = 'consonants'),
+  'SRV-04 server edit on behalf of a user is attributed to that user');
+select t.ok((select initiator_type = 'server_on_behalf' and changed_by = :R2 from public.content_revisions
+             where row_id = '30000000-0000-0000-0000-000000000003' and revision = 3 and change_kind = 'content'),
+  'SRV-05 history records initiator=server_on_behalf and the user');
+
+select set_config('app.change_reason', 'system normalisation', false);
+update public.lessons set body = '{"blocks":["system edit 2"]}' where slug = 'consonants';
+select t.ok((select last_edited_by is null and revision = 4 from public.lessons where slug = 'consonants'),
+  'SRV-06 a later system edit clears last_edited_by');
+set role authenticated;
+select set_config('request.jwt.claim.sub', :R2, false);
+select t.expect_error($$update public.lessons set validation_status = 'verified' where slug = 'consonants'$$, '42501',
+  'SRV-07 bypass blocked: R2 edited earlier (via server), last_edited_by is NULL, R2 still cannot verify');
+select set_config('app.on_behalf_of', :ADM, false);
+update public.lessons set body = '{"blocks":["client edit"]}' where slug = 'consonants';
+select t.ok((select last_edited_by = :R2 from public.lessons where slug = 'consonants'),
+  'SRV-08 app.on_behalf_of is ignored in client sessions (no impersonation)');
+select set_config('app.on_behalf_of', '', false);
+select set_config('request.jwt.claim.sub', :R1, false);
+update public.lessons set validation_status = 'verified' where slug = 'consonants';
+select t.ok((select validation_status = 'verified' and reviewed_by = :R1 from public.lessons where slug = 'consonants'),
+  'SRV-09 an independent reviewer (never edited) can verify after server edits');
+reset role;
+select set_config('request.jwt.claim.sub', '', false);
+select t.ok((select array_agg(initiator_type order by id) from public.content_revisions
+             where row_id = '30000000-0000-0000-0000-000000000003' and change_kind in ('create', 'content'))
+            = array['system', 'system', 'server_on_behalf', 'system', 'user'],
+  'SRV-10 history keeps every previous editor and initiator type');
+
+-- Authorship correction
+select set_config('app.change_reason', 'attribution correction', false);
+update public.lessons set authored_by = :R2 where slug = 'draft';
+select t.ok((select authored_by = :R2 and revision = 2 and validation_status = 'unverified' from public.lessons where slug = 'draft'),
+  'SRV-11 system attribution correction is a content change');
+select set_config('app.on_behalf_of', :R2, false);
+select t.expect_error(format($$update public.lessons set authored_by = %L where slug = 'draft'$$, :ADM), '42501',
+  'SRV-12 attribution cannot be changed on behalf of a user');
+select set_config('app.on_behalf_of', '', false);
+
+-- =====================================================================
+-- ORD  Curriculum order (owner decision 3)
+-- =====================================================================
+set role authenticated;
+select set_config('request.jwt.claim.sub', :R2, false);
+update public.lessons set order_index = 10 where slug = 'vowels';
+select t.ok((select order_index = 10 and validation_status = 'verified' and reviewed_by = :R1 and published and revision = 1
+             from public.lessons where slug = 'vowels'),
+  'ORD-01 order_index-only change keeps verification, reviewer, revision and publication');
+select t.ok((select reviewed_at from public.lessons where slug = 'vowels')
+            = (select (snapshot ->> 'reviewed_at')::timestamptz from public.content_revisions
+               where row_id = '30000000-0000-0000-0000-000000000001' and change_kind = 'review'
+               order by id desc limit 1),
+  'ORD-02 review timestamp unchanged by reordering');
+select t.ok((select order_from = '1' and order_to = '10' and changed_by = :R2 and initiator_type = 'user'
+             from public.curriculum_order_history where row_id = '30000000-0000-0000-0000-000000000001'),
+  'ORD-03 reorder recorded in curriculum order history (from, to, who)');
+update public.lessons set order_index = 11, title = '{"en":"Vowels 2","ru":"Гласные 2"}' where slug = 'vowels';
+select t.ok((select order_index = 11 and validation_status = 'unverified' and not published and revision = 2
+             from public.lessons where slug = 'vowels'),
+  'ORD-04 order_index + content change in one statement resets review');
+update public.lessons set course_id = '10000000-0000-0000-0000-000000000002' where slug = 'signs';
+select t.ok((select validation_status = 'unverified' and revision = 2 from public.lessons where slug = 'signs'),
+  'ORD-05 course_id change is a content change');
+select set_config('request.jwt.claim.sub', :A, false);
+select t.ok(t.affected($$update public.lessons set order_index = 99$$) = 0, 'ORD-06 learners cannot reorder');
+select t.ok((select count(*) from public.curriculum_order_history) = 0, 'ORD-07 learners cannot read order history');
+reset role;
+select set_config('request.jwt.claim.sub', '', false);
+select set_config('app.change_reason', 'curriculum re-sequencing', false);
+update public.lessons set order_index = 7 where slug = 'consonants';
+select t.ok((select validation_status = 'verified' and revision = 5 from public.lessons where slug = 'consonants'),
+  'ORD-08 server reordering also keeps verification');
+select t.ok((select initiator_type = 'system' and reason = 'curriculum re-sequencing' and order_to = '7'
+             from public.curriculum_order_history where row_id = '30000000-0000-0000-0000-000000000003'),
+  'ORD-09 server reorder recorded with initiator and reason');
+update public.glyphs set order_index = 5 where devanagari = 'आ';
+select t.ok((select revision = 1 from public.glyphs where devanagari = 'आ'),
+  'ORD-10 glyph reordering is also order-only');
 
 -- =====================================================================
 -- A-006  Revision history
 -- =====================================================================
-select t.ok((select array_agg(revision order by id) from public.content_revisions
+select t.ok((select array_agg(change_kind order by id) from public.content_revisions
              where table_name = 'lessons' and row_id = '30000000-0000-0000-0000-0000000000f1')
-            = array[1, 1, 1, 2, 3, 3, 3, 3]::int[],
-  'A006-01 every change of a lesson is recorded with its revision');
+            = array['create', 'review', 'publication', 'content', 'content', 'review', 'review'],
+  'A006-01 every change of a lesson is recorded with its kind');
 select t.ok((select changed_by = :R2 from public.content_revisions
              where row_id = '30000000-0000-0000-0000-0000000000f1' and revision = 2 limit 1),
   'A006-02 revision records the acting user');
