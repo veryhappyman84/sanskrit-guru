@@ -1,7 +1,16 @@
 /**
- * Deterministic exercises (D01.5). No AI is involved: questions, options and
- * answers are derived from the dataset with a seeded PRNG, so the same seed
- * always yields the same quiz and the same correct answers.
+ * Deterministic exercises (D01.5, audited in A01-002). No AI is involved:
+ * questions, options and answers are derived from the dataset with a seeded
+ * PRNG, so the same seed always yields the same quiz and the same answers.
+ *
+ * Correctness rules (tested exhaustively over the dataset and many seeds):
+ * - exactly one option is correct, and no two options look the same;
+ * - option ids never reveal which option is correct;
+ * - ambiguous cases are excluded: ॐ is not asked IAST→sign (oṃ is also ओं);
+ *   classification never offers "consonant" for a conjunct or "vowel" for a
+ *   vowel sign; group questions never offer a stop group with the same place
+ *   of articulation as the semivowel/sibilant asked about;
+ * - digits are only compared with digits, letters only with letters.
  */
 import {
   ALL_SYMBOLS,
@@ -91,7 +100,8 @@ function pickDistinct<T>(pool: readonly T[], n: number, key: (t: T) => string, e
 }
 
 const OPTION_COUNT = 4;
-const deva = (s: { text: string; iast: string }): Display => ({ kind: "deva", text: s.text, iast: s.iast });
+/** Marks are shown on the dotted circle (◌ं), letters as they are. */
+const deva = (s: { display: string; iast: string }): Display => ({ kind: "deva", text: s.display, iast: s.iast });
 const iastD = (text: string): Display => ({ kind: "iast", text });
 
 /** Symbols that can be read aloud as a unit (excludes signs with no standalone IAST, like virāma). */
@@ -99,11 +109,19 @@ function readable(symbols: readonly DevanagariSymbol[]) {
   return symbols.filter((s) => s.iast !== "" && s.category !== "vowel_sign");
 }
 
+/** Digits are compared with digits, everything else with non-digits (avoids 0 vs o). */
+const sameFamily = (a: DevanagariSymbol, b: DevanagariSymbol) => (a.category === "digit") === (b.category === "digit");
+
 /** Distractor pool: the quiz's own symbols if there are enough, otherwise the whole alphabet. */
 function distractorPool(pool: readonly DevanagariSymbol[], key: (s: DevanagariSymbol) => string, target: DevanagariSymbol) {
-  const own = readable(pool).filter((s) => key(s) !== key(target));
-  return new Set(own.map(key)).size >= OPTION_COUNT - 1 ? own : readable(ALL_SYMBOLS);
+  const own = readable(pool).filter((s) => key(s) !== key(target) && sameFamily(s, target));
+  return new Set(own.map(key)).size >= OPTION_COUNT - 1
+    ? own
+    : readable(ALL_SYMBOLS).filter((s) => key(s) !== key(target) && sameFamily(s, target));
 }
+
+/** Symbols whose IAST maps back to more than one Devanagari form (see TRANSLITERATION.md). */
+const AMBIGUOUS_IAST_TARGETS = new Set(["s-om"]);
 
 function finish(
   base: Omit<Question, "options" | "correctOptionId">,
@@ -135,7 +153,7 @@ function symbolToIast(target: DevanagariSymbol, pool: readonly DevanagariSymbol[
 }
 
 function iastToSymbol(target: DevanagariSymbol, pool: readonly DevanagariSymbol[], rng: () => number, n: number): Question {
-  const others = pickDistinct(distractorPool(pool, (s) => s.text, target), OPTION_COUNT - 1, (s) => s.text, new Set([target.text]), rng);
+  const others = pickDistinct(distractorPool(pool, (s) => s.display, target).filter((s) => !AMBIGUOUS_IAST_TARGETS.has(s.id)), OPTION_COUNT - 1, (s) => s.display, new Set([target.display]), rng);
   return finish(
     {
       id: `q${n}-${target.id}-i2s`,
@@ -144,16 +162,23 @@ function iastToSymbol(target: DevanagariSymbol, pool: readonly DevanagariSymbol[
       prompt: iastD(target.iast),
       explanation: { en: `${target.iast} is written ${target.text} in Devanagari.`, ru: `${target.iast} на деванагари пишется ${target.text}.` },
     },
-    { id: target.id, display: { kind: "deva", text: target.text, iast: target.iast } },
-    others.map((s) => ({ id: s.id, display: { kind: "deva", text: s.text, iast: s.iast } })),
+    { id: target.id, display: deva(target) },
+    others.map((s) => ({ id: s.id, display: deva(s) })),
     rng,
   );
 }
 
 const CLASSIFY_CHOICES: SymbolCategory[] = ["vowel", "consonant", "vowel_sign", "special", "digit", "conjunct"];
 
+/** Categories that are arguably also correct for a target, so they are never offered as wrong answers. */
+const CLASSIFY_OVERLAP: Partial<Record<SymbolCategory, SymbolCategory[]>> = {
+  conjunct: ["consonant"], // a conjunct is made of consonants
+  vowel_sign: ["vowel"], // a vowel sign writes a vowel
+};
+
 function classify(target: DevanagariSymbol, _pool: readonly DevanagariSymbol[], rng: () => number, n: number): Question {
-  const wrong = pickDistinct(CLASSIFY_CHOICES, OPTION_COUNT - 1, (c) => c, new Set([target.category]), rng);
+  const excluded = new Set<string>([target.category, ...(CLASSIFY_OVERLAP[target.category] ?? [])]);
+  const wrong = pickDistinct(CLASSIFY_CHOICES, OPTION_COUNT - 1, (c) => c, excluded, rng);
   const label = CATEGORY_LABEL[target.category];
   return finish(
     {
@@ -171,8 +196,22 @@ function classify(target: DevanagariSymbol, _pool: readonly DevanagariSymbol[], 
 
 const GROUPS = ["velar", "palatal", "retroflex", "dental", "labial", "semivowel", "sibilant"] as const;
 
+/** Stop groups that share a place of articulation with a semivowel or sibilant (e.g. य is palatal). */
+export function overlappingGroups(c: ConsonantSymbol): string[] {
+  if (c.group !== "semivowel" && c.group !== "sibilant") return [];
+  const byPlace: Record<string, string[]> = {
+    palatal: ["palatal"],
+    retroflex: ["retroflex"],
+    dental: ["dental"],
+    dental_labial: ["dental", "labial"],
+    glottal: ["velar"], // h is traditionally counted as kaṇṭhya
+  };
+  return byPlace[c.place] ?? [];
+}
+
 function consonantGroup(target: ConsonantSymbol, rng: () => number, n: number): Question {
-  const wrong = pickDistinct(GROUPS, OPTION_COUNT - 1, (g) => g, new Set([target.group]), rng);
+  const excluded = new Set<string>([target.group, ...overlappingGroups(target)]);
+  const wrong = pickDistinct(GROUPS, OPTION_COUNT - 1, (g) => g, excluded, rng);
   return finish(
     {
       id: `q${n}-${target.id}-grp`,
@@ -239,8 +278,8 @@ function syllableReading(target: DevanagariSymbol, rng: () => number, n: number)
         ru: `${text} = ${consonant.text} (${consonant.root}) + ${sign.display} (${sign.iast}) → ${correct}.`,
       },
     },
-    { id: `ok:${correct}`, display: iastD(correct) },
-    wrong.map((w) => ({ id: `no:${w}`, display: iastD(w) })),
+    { id: `syl:${correct}`, display: iastD(correct) },
+    wrong.map((w) => ({ id: `syl:${w}`, display: iastD(w) })),
     rng,
   );
 }
@@ -248,7 +287,10 @@ function syllableReading(target: DevanagariSymbol, rng: () => number, n: number)
 /** Which exercise types make sense for a symbol. */
 export function typesFor(symbol: DevanagariSymbol): ExerciseType[] {
   const t: ExerciseType[] = ["classify"];
-  if (symbol.iast !== "" && symbol.category !== "vowel_sign") t.push("symbol_to_iast", "iast_to_symbol");
+  if (symbol.iast !== "" && symbol.category !== "vowel_sign") {
+    t.push("symbol_to_iast");
+    if (!AMBIGUOUS_IAST_TARGETS.has(symbol.id)) t.push("iast_to_symbol");
+  }
   if (symbol.category === "consonant") t.push("consonant_group", "syllable_reading");
   if (symbol.category === "vowel_sign") t.push("matra_recognition", "syllable_reading");
   return t;
@@ -299,6 +341,14 @@ function buildQuestion(type: ExerciseType, target: DevanagariSymbol, pool: reado
     case "syllable_reading":
       return syllableReading(target, rng, n);
   }
+}
+
+/** Build one question about a given symbol (used by the exhaustive correctness tests). */
+export function questionFor(type: ExerciseType, symbolId: string, seed: number, poolIds: readonly string[] = ALL_SYMBOLS.map((s) => s.id)): Question | null {
+  const target = getSymbol(symbolId);
+  if (!target || !typesFor(target).includes(type)) return null;
+  const pool = poolIds.map((id) => getSymbol(id)).filter((s): s is DevanagariSymbol => Boolean(s));
+  return buildQuestion(type, target, pool, createRng(seed), 0);
 }
 
 // ---------------------------------------------------------------------------

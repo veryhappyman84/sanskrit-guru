@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { devanagariToIast } from "@/modules/sanskrit";
-import { ALL_SYMBOLS, getSymbol } from "./alphabet";
+import { ALL_SYMBOLS, DOTTED_CIRCLE, getSymbol } from "./alphabet";
 import { EXERCISE_TYPES, createRng, generateQuiz, gradeAnswer, scoreQuiz, shuffle, typesFor, type Question } from "./exercises";
 import { LESSONS } from "./lessons";
 
@@ -53,14 +53,14 @@ describe("answers are correct by construction", () => {
       const prompt = q.prompt as { text: string };
       const opt = correctOption(q).display as { text: string };
       expect(opt.text).toBe(getSymbol(q.symbolId)!.iast);
-      expect(devanagariToIast(prompt.text)).toBe(opt.text);
+      expect(devanagariToIast(prompt.text.replaceAll(DOTTED_CIRCLE, ""))).toBe(opt.text);
     }
   });
 
   it("iast_to_symbol: correct option transliterates to the prompt", () => {
     for (const q of qs("iast_to_symbol")) {
       const opt = correctOption(q).display as { text: string };
-      expect(devanagariToIast(opt.text)).toBe((q.prompt as { text: string }).text);
+      expect(devanagariToIast(opt.text.replaceAll(DOTTED_CIRCLE, ""))).toBe((q.prompt as { text: string }).text);
     }
   });
 
