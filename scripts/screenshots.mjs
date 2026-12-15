@@ -49,7 +49,10 @@ for (const [profileName, profile] of Object.entries(profiles)) {
         await page.mouse.up();
       }
       const file = join(OUT, `${profileName}-${locale}-${name}.png`);
-      await page.screenshot({ path: file, fullPage: name !== "lesson-quiz" && name !== "write" ? true : false });
+      // Desktop: full page. Mobile: the visible screen only, because full-page captures paint the
+      // fixed bottom navigation in the middle of long pages, which is not what users see.
+      const fullPage = profileName === "desktop" && name !== "lesson-quiz" && name !== "write";
+      await page.screenshot({ path: file, fullPage });
       console.log(file);
     }
   }

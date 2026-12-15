@@ -1,6 +1,6 @@
 # Stage 01 screenshots
 
-Captured with `npm run screenshots` (Playwright, Chromium) against the production build. Desktop: 1440×900 viewport (full page). Mobile: iPhone 13 profile (390×844, full page). Reduced motion enabled so the yantra animation is in its final state.
+Captured with `npm run screenshots` (Playwright, Chromium) against the production build. Desktop: 1440×900 viewport (full page). Mobile: iPhone 13 profile (390×844), visible screen only (full-page captures paint the fixed bottom bar mid-page). Reduced motion enabled so the yantra animation is in its final state.
 
 ## English
 
