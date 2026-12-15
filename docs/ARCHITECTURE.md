@@ -15,8 +15,9 @@ Next.js 16 (App Router, Cache Components)
           ├─ modules/config       env validation (zod)
           ├─ modules/ai           AIGateway ─▶ AIProvider (mock | ollama | openai | anthropic)
           ├─ modules/data         DataBackend ─▶ (mock | supabase*)
-          ├─ modules/content      provenance & validation status
-          ├─ modules/sanskrit     transliteration & script helpers
+          ├─ modules/content      material provenance model & source registry
+          ├─ modules/sanskrit     transliteration (with diagnostics) & reference dataset
+          ├─ modules/security     CSP policies
           ├─ modules/i18n         locales, dictionaries, negotiation
           └─ modules/health       health report
 ```
@@ -43,6 +44,9 @@ Next.js 16 (App Router, Cache Components)
 | Mock adapters for AI and data | The app, tests and CI run fully offline with no credentials. |
 | System fonts with Devanagari fallbacks | No third-party font requests (privacy, offline builds). |
 | Node 24 LTS | Required by Vitest 5 / jsdom 31. Compatible with Next 16 (Node ≥ 20.9). |
+| Baseline CSP enforced + strict CSP report-only | Nonce CSP is incompatible with PPR (Next.js docs); see SECURITY.md for the milestone. |
+| Review integrity in the database (triggers) | Rules hold no matter which client or server code writes. |
+| Hosting: Vercel + Supabase | Owner decision (Stage 00.1). |
 
 ## Request flow examples
 
@@ -57,7 +61,8 @@ Next.js 16 (App Router, Cache Components)
 | Domain modules | Vitest (node) | `src/modules/**/*.test.ts` |
 | Client components | Vitest + Testing Library (jsdom) | `src/components/*.test.tsx` |
 | App smoke | Playwright against `next start` | `e2e/` |
-| SQL schema + RLS | psql against PostgreSQL 16 | `supabase/tests/`, `scripts/verify-migrations.sh` |
+| SQL schema, RLS, triggers | psql against PostgreSQL 16 (66 checks) | `supabase/tests/`, `scripts/verify-migrations.sh` |
+| CSP | Vitest (policy) + Playwright (enforcement, violations) | `src/modules/security/`, `e2e/csp.spec.ts` |
 
 The Next.js docs note that async Server Components are not supported by Vitest, so pages are covered by E2E tests.
 

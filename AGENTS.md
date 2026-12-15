@@ -41,8 +41,9 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 ## Content
 
-- Educational content must be **original**. You may be informed by established methodologies (Kochergina, Matveev, Egenes), but **never reproduce copyrighted textbooks**.
-- All AI output passes through the AI gateway and carries `ai_generated` / `unverified` provenance. It is never presented as verified without a recorded human review.
+- Educational content must be **original**. Approved references are listed in `src/modules/content/sources.ts`: Kochergina, Egenes and Coulson (methodology, reference-only); Macdonell and Whitney (grammar, public domain); Monier-Williams (dictionary, public domain). **Never reproduce copyrighted textbooks.** Public-domain material may be used with documented provenance.
+- All AI output passes through the AI gateway and carries `ai_generated` / `unverified` provenance. Only a **human** reviewer can verify. AI cross-checks are recorded separately and are never called verification.
+- Do not mark anything as linguistically verified. The human reviewer is TBD (see `docs/LINGUISTIC_VALIDATION.md`).
 - Devanagari is the canonical form of stored Sanskrit. IAST is stored or derived alongside it. Normalize to NFC.
 
 ## Code

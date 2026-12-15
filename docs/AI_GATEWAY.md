@@ -45,10 +45,15 @@ In Stage 00 the HTTP adapters throw `AIGatewayError("not_implemented")`. A unit 
 Every gateway result is wrapped as:
 
 ```json
-{ "text": "...", "provenance": { "source": "ai_generated", "validationStatus": "unverified", "producedBy": "provider:model", "producedAt": "ISO" } }
+{ "text": "...", "provenance": {
+  "origin": "ai_generated",
+  "contributors": [{ "name": "provider:model", "kind": "ai", "role": "author" }],
+  "sources": [], "license": { "id": "unspecified" },
+  "review": { "status": "unverified" }, "aiCrossChecks": [],
+  "revisions": [{ "revision": 1, "at": "ISO", "by": "provider:model", "summary": "generated" }] } }
 ```
 
-AI text cannot be presented as verified without a recorded human review (`isPresentableAsVerified`). In the database, AI output is planned to land in `ai_generations` (the review queue) and never directly in curated tables.
+This is the common material provenance model (A-006, `src/modules/content/provenance.ts`). AI text cannot be presented as verified without a recorded **human** review (`isPresentableAsVerified`). In the database, AI output lands in `ai_generations` (immutable, human review queue). AI cross-validation of other material is stored in `ai_cross_checks` and never changes review status (owner decision 4).
 
 ## Swapping providers
 

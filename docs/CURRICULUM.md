@@ -1,18 +1,21 @@
 # Curriculum
 
-> **Status: design draft (Stage 00).** No lessons have been written yet. This document defines the learning path, the principles and the content rules. All teaching material will be **original** and written for this project.
+> **Status: design draft (Stage 00, references updated in 00.1).** No lessons have been written yet. This document defines the learning path, the principles and the content rules. All teaching material will be **original** and written for this project.
 
 ## Methodological basis
 
-The progression is informed by established Sanskrit teaching traditions named by the project owner. The project **does not reproduce their text, exercises, examples or structure**. It takes general pedagogical ideas only.
+The owner approved the references below (Stage 00.1). They are registered with their license status in `src/modules/content/sources.ts`, and their bibliographic details are still to be confirmed (see LINGUISTIC_VALIDATION.md). The project **does not reproduce text, exercises, examples or structure** from copyrighted works. It takes general pedagogical ideas only.
 
-| Source (by name only) | General idea we adopt |
-| --- | --- |
-| V. A. Kochergina, Russian-language Sanskrit textbook tradition | Systematic phonetics first, then grammar in a strict sequence, with reading of original texts as the goal. |
-| Thomas Egenes, *Introduction to Sanskrit* | Gradual introduction of the script alongside grammar, a few new letters per lesson, early reading, and transliteration as a scaffold. |
-| Matveev | Named by the owner as a reference. The specific methodological features to adopt **still need to be confirmed by a qualified reviewer** (see OPEN_ISSUES). |
+| Reference | Role | General idea we adopt |
+| --- | --- | --- |
+| V. A. Kochergina, *Учебник санскрита* | methodology (reference-only) | Systematic phonetics first, then grammar in a strict sequence, with reading of original texts as the goal |
+| Thomas Egenes, *Introduction to Sanskrit* | methodology (reference-only) | Gradual introduction of the script alongside grammar, a few letters per lesson, early reading, and transliteration as a scaffold |
+| Michael Coulson, *Sanskrit: An Introduction to the Classical Language* | methodology (reference-only) | Orientation towards reading classical prose and verse; attention to compounds and sentence structure |
+| A. A. Macdonell, *A Sanskrit Grammar for Students* | grammar reference (public domain) | Concise reference grammar to check our own explanations against |
+| W. D. Whitney, *Sanskrit Grammar* | grammar reference (public domain) | Detailed reference for phonology, sandhi and morphology |
+| M. Monier-Williams, *A Sanskrit-English Dictionary* | lexical reference (public domain) | Reference for word forms and meanings in vocabulary and the reference dataset |
 
-These descriptions are deliberately general. A qualified Sanskrit teacher must confirm them before the curriculum is finalized.
+These one-line characterizations are deliberately general and must be confirmed by the human linguistic reviewer (TBD) before the curriculum is finalized. Public-domain works may be quoted, with documented provenance (source, edition, locator). Copyrighted works may not be quoted.
 
 ## Learning path
 
@@ -57,14 +60,12 @@ These descriptions are deliberately general. A qualified Sanskrit teacher must c
 ## Content rules
 
 - **Originality.** Every explanation, example and exercise is written for this project. No copying from textbooks, even paraphrased lesson by lesson.
-- **Classical texts** in the library must be public-domain originals. Translations are our own or have a verified open license (recorded in `texts.license_note`).
-- **Provenance.** Each item carries `source` (`curated` | `ai_generated`) and `validation_status`. Only `verified` items reach learners as authoritative material (enforced in code and in the database, see DATA_MODEL).
-- **AI-generated content** (exercises, explanations) is labelled as unverified until a reviewer approves it. AI may draft content, but humans verify it.
+- **Classical texts** in the library must be public-domain originals. Translations are our own, public-domain, or openly licensed, with documented provenance (`content_sources`, `translation_source_id`, `license`). This follows owner decision 7.
+- **Provenance.** Each item carries a provenance record: origin, contributors, sources, license, review and revisions (A-006; see `src/modules/content/provenance.ts` and DATA_MODEL). Only items **verified by a human reviewer** reach learners as authoritative material. Any edit resets verification.
+- **AI-generated content** is labelled as unverified until a human reviewer approves it. AI cross-checks may be recorded, but they are never presented as verification (owner decision 4).
 - **Pronunciation.** Audio and pronunciation guidance must not be described as verified until there is a validated evaluation method and tests (see OPEN_ISSUES).
 - **Scripts.** Devanagari is canonical. IAST is always available. Text is stored in NFC and marked with `lang="sa-Deva"` / `lang="sa-Latn"`.
 
-## Linguistic validation (planned, Stage 05)
+## Linguistic validation
 
-- A reviewer role (already in the DB design) approves or rejects items.
-- Automated checks: script validity, round-trip transliteration, glossary consistency. These checks support reviewers. They do not replace them.
-- A QA dataset of reviewed examples to regression-test AI prompts.
+See [LINGUISTIC_VALIDATION.md](LINGUISTIC_VALIDATION.md). Human reviewer: **TBD**. Until one is appointed, no material is verified.
