@@ -185,7 +185,36 @@
     "resetNo": "Keep progress",
     "resetDone": "Progress deleted.",
     "notPersistent": "This browser does not allow saving. Progress will be lost when you close the page.",
-    "recovered": "Saved progress could not be read and was reset."
+    "recovered": "Saved progress could not be read and was reset.",
+    "repaired": "Some saved quiz results were invalid and were removed.",
+    "backup": {
+      "title": "Back up or move your progress",
+      "lead": "Save your progress as a file, or load it from a file you saved before. Everything happens in this browser; nothing is uploaded.",
+      "export": "Download progress file",
+      "import": "Load progress file",
+      "previewTitle": "Check before replacing",
+      "current": "In this browser",
+      "incoming": "In the file",
+      "exportedAt": "File created",
+      "learned": "Signs learned",
+      "lessons": "Lessons completed",
+      "quizzes": "Quiz results",
+      "flashcards": "Flashcards reviewed",
+      "warning": "Your current progress in this browser will be replaced. Download a backup first if you want to keep it.",
+      "replace": "Replace my progress",
+      "cancel": "Cancel",
+      "imported": "Progress loaded from the file.",
+      "exported": "Progress file downloaded.",
+      "errors": {
+        "too_large": "The file is too large to be a progress file.",
+        "not_json": "The file is not a valid JSON file.",
+        "wrong_format": "This is not a Sanskrit Guru progress file.",
+        "unsupported_version": "This progress file comes from an incompatible version.",
+        "invalid_progress": "The file contains invalid or impossible progress data, so it was not loaded.",
+        "future_timestamp": "The file contains dates in the future, so it was not loaded.",
+        "read_failed": "The file could not be read."
+      }
+    }
   },
   "content": {
     "title": "About the lesson content",

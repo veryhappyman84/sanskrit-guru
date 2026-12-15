@@ -244,3 +244,44 @@ test.describe("localization, provenance and fonts", () => {
     await expect(page).toHaveURL(/#main$/);
   });
 });
+
+test.describe("progress backup (A01-004)", () => {
+  test("export downloads a versioned file; import shows a preview and replaces only after confirmation; no network", async ({ page }) => {
+    const external: string[] = [];
+    page.on("request", (r) => {
+      if (new URL(r.url()).hostname !== "127.0.0.1") external.push(r.url());
+    });
+    await page.goto("/en/alphabet/v-a");
+    await page.getByTestId("learned-toggle").click();
+    await expect(page.getByTestId("learned-toggle")).toHaveAttribute("aria-pressed", "true");
+    await page.goto("/en/progress");
+
+    const [download] = await Promise.all([page.waitForEvent("download"), page.getByTestId("export-progress").click()]);
+    expect(download.suggestedFilename()).toMatch(/^sanskrit-guru-progress-\d{4}-\d{2}-\d{2}\.json$/);
+    const exported = JSON.parse(await (await import("node:fs/promises")).readFile((await download.path())!, "utf8"));
+    expect(exported.format).toBe("sanskrit-guru-progress");
+    expect(exported.formatVersion).toBe(1);
+    expect(exported.progress.learnedSymbols).toEqual(["v-a"]);
+
+    // A malformed file is rejected and nothing changes.
+    await page.getByTestId("import-progress").setInputFiles({ name: "bad.json", mimeType: "application/json", buffer: Buffer.from('{"format":"other"}') });
+    await expect(page.getByTestId("backup-message")).toHaveAttribute("data-kind", "error");
+    await expect(page.getByTestId("import-preview")).toHaveCount(0);
+
+    // A valid file with different progress: preview, cancel, then confirm.
+    exported.progress.learnedSymbols = ["v-a", "v-aa", "v-i"];
+    const buffer = Buffer.from(JSON.stringify(exported));
+    await page.getByTestId("import-progress").setInputFiles({ name: "p.json", mimeType: "application/json", buffer });
+    await expect(page.getByTestId("import-preview")).toBeVisible();
+    await expect(page.getByTestId("incoming-learnedSymbols")).toHaveText("3");
+    await page.getByRole("button", { name: "Cancel" }).click();
+    await expect(page.getByTestId("stat-learned")).toHaveText(/^1\s*\//);
+
+    await page.getByTestId("import-progress").setInputFiles({ name: "p.json", mimeType: "application/json", buffer });
+    await page.getByRole("button", { name: "Replace my progress" }).click();
+    await expect(page.getByTestId("stat-learned")).toHaveText(/^3\s*\//);
+    await page.reload();
+    await expect(page.getByTestId("stat-learned")).toHaveText(/^3\s*\//);
+    expect(external).toEqual([]);
+  });
+});

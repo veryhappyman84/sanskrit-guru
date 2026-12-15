@@ -7,6 +7,7 @@ import { useProgress, useProgressMeta } from "@/components/providers/stores";
 import { ALL_SYMBOLS, getSymbol } from "@/modules/devanagari/alphabet";
 import { LESSONS } from "@/modules/devanagari/lessons";
 import { topMistakes } from "@/modules/devanagari/progress";
+import { ProgressBackup } from "./ProgressBackup";
 
 export function ProgressDashboard() {
   const dict = useDict();
@@ -32,6 +33,7 @@ export function ProgressDashboard() {
     <div className="space-y-10" data-testid="progress-dashboard">
       {!meta.persistent && <p className="rounded-md border border-err p-3 text-sm text-err">{dict.progress.notPersistent}</p>}
       {meta.loadStatus === "reset_invalid" && <p className="rounded-md border border-line p-3 text-sm text-parchment">{dict.progress.recovered}</p>}
+      {meta.loadStatus === "repaired" && <p className="rounded-md border border-line p-3 text-sm text-parchment">{dict.progress.repaired}</p>}
 
       <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-4">
         {stats.map(([key, label, value, suffix]) => (
@@ -88,6 +90,8 @@ export function ProgressDashboard() {
           </ul>
         )}
       </section>
+
+      <ProgressBackup />
 
       <section aria-labelledby="h-reset" className="border-t border-line pt-6">
         <h2 id="h-reset" className="sr-only">{dict.progress.reset}</h2>
