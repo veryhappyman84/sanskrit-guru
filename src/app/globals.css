@@ -1,38 +1,82 @@
 @import "tailwindcss";
 
+/*
+ * Sacred Futurism tokens (Stage 01).
+ * Contrast (WCAG 2.x, scripts/check-contrast.mjs): ivory/night 14.7:1, parchment/night 8.1:1,
+ * gold/night 6.4:1, night/gold 6.4:1, gold/panel 5.7:1 — all text pairs pass AA (4.5:1).
+ */
 :root {
-  --background: #fffdf8;
-  --foreground: #1f1a14;
-  --muted: #6b6257;
-  --line: #e7dfd3;
-  --accent: #9a3412;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #14110e;
-    --foreground: #f1ebe3;
-    --muted: #a89d90;
-    --line: #2e2822;
-    --accent: #c2410c;
-  }
+  --night: #0e1626;
+  --charcoal: #161a22;
+  --panel: #1a2232;
+  --line: #2b3550;
+  --ivory: #efe7d6;
+  --parchment: #b5ad9c;
+  --gold: #b8955a;
+  --gold-deep: #8a6d3d;
+  --ok: #8fb59a;
+  --err: #d9a091;
+  color-scheme: dark;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-muted: var(--muted);
+  --color-night: var(--night);
+  --color-charcoal: var(--charcoal);
+  --color-panel: var(--panel);
   --color-line: var(--line);
-  --color-accent: var(--accent);
-  /* System fonts only: no runtime requests to third-party font CDNs. */
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans",
-    sans-serif;
-  --font-deva: "Noto Sans Devanagari", "Kohinoor Devanagari", "Devanagari Sangam MN", "Mangal",
-    "Nirmala UI", var(--font-sans);
+  --color-ivory: var(--ivory);
+  --color-parchment: var(--parchment);
+  --color-gold: var(--gold);
+  --color-gold-deep: var(--gold-deep);
+  --color-ok: var(--ok);
+  --color-err: var(--err);
+  /* Self-hosted fonts (src/app/fonts.css). Latin/IAST/Cyrillic from Noto Sans, Devanagari from Noto Sans Devanagari. */
+  --font-sans: "Noto Sans", "Noto Sans Devanagari", ui-sans-serif, system-ui, sans-serif;
+  --font-deva: "Noto Sans Devanagari", "Noto Sans", ui-sans-serif, sans-serif;
+  --font-iast: "Noto Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  background: var(--night);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background:
+    radial-gradient(1200px 600px at 50% -200px, rgb(184 149 90 / 0.07), transparent 70%),
+    var(--night);
+  color: var(--ivory);
   font-family: var(--font-sans);
+  line-height: 1.6;
+}
+
+/* Devanagari needs generous line height for vowel signs above and below. */
+[lang="sa-Deva"] {
+  line-height: 1.5;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.yantra-draw * {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: yantra-draw 2.4s ease-out 0.2s forwards;
+}
+@keyframes yantra-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .yantra-draw * {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+  * {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
 }

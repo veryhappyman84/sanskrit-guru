@@ -1,28 +1,214 @@
 {
   "meta": {
-    "title": "Sanskrit Guru AI",
-    "description": "An AI-assisted academy for learning Sanskrit: from Devanagari to classical texts."
+    "title": "Sanskrit Guru",
+    "description": "Learn to read Devanagari: letters, vowel signs, conjuncts, writing practice and quizzes."
   },
   "nav": {
     "home": "Home",
-    "learn": "Learn",
-    "library": "Library",
+    "alphabet": "Alphabet",
+    "lessons": "Lessons",
+    "practice": "Practice",
+    "flashcards": "Flashcards",
+    "write": "Write",
     "progress": "Progress",
-    "language": "Language"
+    "main": "Main navigation",
+    "language": "Language",
+    "skip": "Skip to content"
+  },
+  "script": {
+    "label": "Show Sanskrit in",
+    "devanagari": "Devanagari",
+    "iast": "IAST"
+  },
+  "preview": {
+    "banner": "Development preview. Lesson texts were drafted by AI and have not been reviewed by a linguist.",
+    "link": "What this means"
   },
   "home": {
-    "heading": "Learn Sanskrit, step by step",
-    "intro": "From the first letters of Devanagari to reading classical texts. This is an early foundation build: lessons, AI tutor, voice and progress tracking will arrive in later stages.",
-    "sampleTitle": "Script preview",
-    "sampleCaption": "Every Sanskrit word can be shown in Devanagari or in IAST transliteration.",
-    "showDevanagari": "Devanagari",
-    "showIast": "IAST",
-    "comingSoon": "Coming in a later stage"
+    "title": "Read Sanskrit in its own script",
+    "lead": "Thirteen short lessons take you from the first vowel to your first conjunct letters. Practise reading, writing and recognising each sign, at your own pace.",
+    "start": "Start lesson 1",
+    "continue": "Continue with {lesson}",
+    "explore": "Explore the alphabet",
+    "pathTitle": "Your path",
+    "allDone": "All lessons completed. Keep practising with flashcards and quizzes.",
+    "learnedCount": "{n} of {total} signs learned",
+    "lessonsCount": "{n} of {total} lessons completed",
+    "glyphCaption": "a — the first letter, and the vowel every consonant carries"
   },
-  "status": {
-    "foundation": "Stage 00 — foundation build. Not for production use."
+  "alphabet": {
+    "title": "The Devanagari alphabet",
+    "lead": "Letters are arranged in the traditional order: vowels first, then consonants by where they are made in the mouth.",
+    "sections": {
+      "vowels": "Vowels",
+      "consonants": "Consonants",
+      "vowelSigns": "Vowel signs",
+      "special": "Special signs",
+      "digits": "Digits",
+      "conjuncts": "First conjuncts"
+    },
+    "sectionNav": "Sections",
+    "rare": "rare",
+    "learned": "learned",
+    "vargaCaption": "Stops and nasals in five rows by place of articulation, five columns by manner.",
+    "manners": {
+      "voiceless_unaspirated": "voiceless",
+      "voiceless_aspirated": "voiceless, aspirated",
+      "voiced_unaspirated": "voiced",
+      "voiced_aspirated": "voiced, aspirated",
+      "nasal": "nasal"
+    },
+    "otherConsonants": "Semivowels, sibilants and h",
+    "vowelSignsLead": "After a consonant, a vowel is written as a sign attached to it. ◌ marks where the consonant goes."
+  },
+  "symbol": {
+    "category": "Type",
+    "iast": "IAST",
+    "unicode": "Unicode",
+    "group": "Group",
+    "place": "Place of articulation",
+    "manner": "Manner",
+    "length": "Length",
+    "position": "Written",
+    "about": "About this sign",
+    "pronunciation": "How it is made",
+    "syllables": "With every vowel sign",
+    "components": "Made of",
+    "words": "Words containing this letter",
+    "wordsNote": "From the reference word list: AI-generated, not yet checked against a dictionary.",
+    "write": "Practise writing",
+    "markLearned": "Mark as learned",
+    "learned": "Learned",
+    "previous": "Previous",
+    "next": "Next",
+    "back": "All letters",
+    "vowelSignOf": "Vowel sign",
+    "vowelOf": "Vowel"
+  },
+  "lessons": {
+    "title": "Lessons",
+    "lead": "Study the signs, then take the short quiz. Score {pass}% or more to complete a lesson.",
+    "signs": "{n} signs",
+    "completed": "Completed",
+    "open": "Open lesson",
+    "study": "Study these signs",
+    "quizTitle": "Lesson quiz",
+    "backToLessons": "All lessons",
+    "lessonNumber": "Lesson {n}"
+  },
+  "quiz": {
+    "progress": "Question {n} of {total}",
+    "prompts": {
+      "symbol_to_iast": "Which IAST matches this sign?",
+      "iast_to_symbol": "Which sign is this?",
+      "classify": "What kind of sign is this?",
+      "consonant_group": "Which group does this consonant belong to?",
+      "matra_recognition": "Which vowel sign is in this syllable?",
+      "syllable_reading": "How is this syllable read?"
+    },
+    "correct": "Correct.",
+    "incorrect": "Not quite.",
+    "answer": "Answer",
+    "next": "Next question",
+    "finish": "See result",
+    "resultTitle": "Result",
+    "score": "{correct} of {total} correct ({score}%)",
+    "passed": "Lesson completed.",
+    "notPassed": "Score {pass}% or more to complete the lesson.",
+    "again": "Try a new set",
+    "keyboardHint": "Keys 1–4 choose an answer. Enter goes on.",
+    "empty": "No questions for this selection."
+  },
+  "practice": {
+    "title": "Practice",
+    "lead": "Choose an exercise and what to practise. Answers are checked against the alphabet data, not by AI.",
+    "type": "Exercise",
+    "scope": "Signs",
+    "mixed": "Mixed",
+    "types": {
+      "symbol_to_iast": "Sign to IAST",
+      "iast_to_symbol": "IAST to sign",
+      "classify": "Vowel or consonant?",
+      "consonant_group": "Consonant groups",
+      "matra_recognition": "Vowel signs",
+      "syllable_reading": "Read syllables"
+    },
+    "scopes": {
+      "all": "Whole alphabet",
+      "learned": "Signs I learned",
+      "mistakes": "My mistakes"
+    },
+    "start": "Start practice",
+    "noLearned": "You have not marked any signs as learned yet.",
+    "noMistakes": "No mistakes recorded yet."
+  },
+  "flashcards": {
+    "title": "Flashcards",
+    "lead": "Recall the reading of each sign. Cards you miss come back first.",
+    "show": "Show answer",
+    "knew": "I knew it",
+    "again": "Again",
+    "card": "Card {n} of {total}",
+    "box": "Box {n} of 5",
+    "done": "Round finished. {knew} of {total} known.",
+    "restart": "Start a new round"
+  },
+  "write": {
+    "title": "Writing studio",
+    "lead": "Trace the letter with a finger, stylus or mouse.",
+    "guideNote": "The faint letter is an illustrative tracing guide drawn from the font. It is not an authoritative stroke order, and your writing is not assessed.",
+    "canvas": "Drawing area for {name}. Draw with a finger, stylus or mouse.",
+    "undo": "Undo",
+    "redo": "Redo",
+    "clear": "Clear",
+    "replay": "Replay",
+    "guide": "Tracing guide",
+    "done": "I practised this letter",
+    "practised": "Times practised: {n}",
+    "choose": "Letter",
+    "strokes": "{n} strokes"
+  },
+  "progress": {
+    "title": "Your progress",
+    "lead": "Progress is saved in this browser only. Nothing is sent to a server.",
+    "learned": "Signs learned",
+    "lessons": "Lessons completed",
+    "quizzes": "Quizzes taken",
+    "average": "Average score",
+    "recent": "Recent quizzes",
+    "noQuizzes": "No quizzes yet.",
+    "mistakes": "Signs to review",
+    "practiseMistakes": "Practise these",
+    "reset": "Reset progress",
+    "resetConfirm": "This deletes all progress saved in this browser. It cannot be undone.",
+    "resetYes": "Delete progress",
+    "resetNo": "Keep progress",
+    "resetDone": "Progress deleted.",
+    "notPersistent": "This browser does not allow saving. Progress will be lost when you close the page.",
+    "recovered": "Saved progress could not be read and was reset."
+  },
+  "content": {
+    "title": "About the lesson content",
+    "lead": "Every text in the Academy carries a label that says where it came from and whether a person has checked it.",
+    "buckets": {
+      "reference": "Reference-derived",
+      "ai": "AI-generated",
+      "fixture": "Developer test fixture",
+      "human": "Reviewed by a linguist"
+    },
+    "descriptions": {
+      "reference": "Taken from a public-domain or openly licensed work, with the source recorded. Not yet reviewed.",
+      "ai": "Drafted by an AI model. May contain errors. Not reviewed by a linguist.",
+      "fixture": "Synthetic text used to test the software. Not a statement about the language.",
+      "human": "Checked and approved by a named human reviewer. No content has this label yet."
+    },
+    "badgeAi": "AI-generated, not reviewed by a linguist",
+    "current": "Right now all explanations in the Academy are AI-generated and unreviewed. Letter forms and IAST values are checked automatically against the Unicode-based transliterator, which tests consistency, not correctness of explanations.",
+    "pronunciation": "Pronunciation descriptions are written explanations only. There is no audio and no pronunciation scoring.",
+    "sources": "References the explanations should be checked against"
   },
   "footer": {
-    "aiNotice": "AI-generated Sanskrit content is marked as unverified until reviewed. Pronunciation accuracy is not verified."
+    "aiNotice": "AI-drafted texts are marked as unreviewed. Pronunciation is described, not verified.",
+    "fonts": "Fonts: Noto Sans Devanagari and Noto Sans, SIL Open Font License 1.1."
   }
 }

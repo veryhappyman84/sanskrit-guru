@@ -12,9 +12,14 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "check": "npm run lint && npm run typecheck && npm run test && npm run build",
-    "db:verify": "scripts/verify-migrations.sh"
+    "db:verify": "scripts/verify-migrations.sh",
+    "check:fonts": "python3 scripts/check-font-coverage.py",
+    "check:contrast": "node scripts/check-contrast.mjs",
+    "screenshots": "node scripts/screenshots.mjs"
   },
   "dependencies": {
+    "@fontsource/noto-sans": "5.3.1",
+    "@fontsource/noto-sans-devanagari": "5.3.2",
     "next": "16.5.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",

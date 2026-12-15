@@ -13,3 +13,8 @@ const dictionaries = { en, ru: ru satisfies Dictionary } as const;
 export function getDictionary(locale: Locale): Dictionary {
   return dictionaries[locale];
 }
+
+/** Replace {name} placeholders. Unknown placeholders are left as they are. */
+export function format(template: string, vars: Record<string, string | number>): string {
+  return template.replace(/\{(\w+)\}/g, (m, k: string) => (k in vars ? String(vars[k]) : m));
+}
