@@ -11,6 +11,9 @@ export interface Lesson {
 /** Score (0–100) required to complete a lesson. */
 export const LESSON_PASS_SCORE = 80;
 
+/** Every lesson quiz has exactly this many questions (progress integrity checks rely on it). */
+export const LESSON_QUIZ_QUESTIONS = 10;
+
 const ids = (xs: ReadonlyArray<{ id: string }>) => xs.map((x) => x.id);
 const L = (en: string, ru: string): Localized => ({ en, ru });
 

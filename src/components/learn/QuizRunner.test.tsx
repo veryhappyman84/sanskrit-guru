@@ -47,7 +47,7 @@ describe("QuizRunner", () => {
   });
 
   it("shows immediate explanatory feedback in Russian and records the mistake", () => {
-    renderWithLocale(<QuizRunner symbolIds={lesson.symbolIds} lessonId={lesson.id} quizKey={key} count={1} />, "ru");
+    renderWithLocale(<QuizRunner symbolIds={lesson.symbolIds} lessonId={null} quizKey={key} count={1} />, "ru");
     const q = generateQuiz({ symbolIds: lesson.symbolIds, type: "mixed", count: 1, seed: seedFor(key, 0) })[0]!;
     const wrong = q.options.find((o) => o.id !== q.correctOptionId)!;
     fireEvent.click(screen.getAllByTestId("quiz-option").find((b) => b.getAttribute("data-option-id") === wrong.id)!);
@@ -59,6 +59,36 @@ describe("QuizRunner", () => {
     expect(screen.getByTestId("quiz-result")).toHaveAttribute("data-score", "0");
     expect(stored().mistakes).toEqual({ [q.symbolId]: 1 });
     expect(stored().completedLessons).toEqual([]);
+  });
+
+  it("a lesson quiz with the wrong number of questions is not saved (integrity)", () => {
+    renderWithLocale(<QuizRunner symbolIds={lesson.symbolIds} lessonId={lesson.id} quizKey={key} count={1} />);
+    const q = expected[0]!;
+    fireEvent.click(screen.getAllByTestId("quiz-option").find((b) => b.getAttribute("data-option-id") === q.correctOptionId)!);
+    fireEvent.click(screen.getByTestId("quiz-next"));
+    expect(screen.getByTestId("quiz-result")).toHaveAttribute("data-score", "100");
+    expect(window.localStorage.getItem(PROGRESS_STORAGE_KEY)).toBeNull();
+  });
+
+  it("with the IAST script preference, Devanagari prompts/options stay Devanagari and IAST prompts stay IAST (D-18, A01-002)", () => {
+    window.localStorage.setItem("sanskrit-guru.script", "iast");
+    const quiz = generateQuiz({ symbolIds: lesson.symbolIds, seed: seedFor("script-check", 0), count: 10 });
+    renderWithLocale(<QuizRunner symbolIds={lesson.symbolIds} lessonId={null} quizKey="script-check" count={10} />);
+    // Walk the quiz: every Devanagari display renders with data-script="devanagari".
+    for (const q of quiz) {
+      const prompt = screen.getByTestId("quiz-prompt");
+      if (q.prompt.kind === "deva") expect(prompt.querySelector('[data-script="iast"]')).toBeNull();
+      if (q.prompt.kind === "iast") expect(prompt.querySelector('[lang="sa-Latn"]')).not.toBeNull();
+      for (const o of q.options) {
+        const btn = screen.getAllByTestId("quiz-option").find((b) => b.getAttribute("data-option-id") === o.id)!;
+        if (o.display.kind === "deva") {
+          expect(btn.querySelector('[data-script="devanagari"]')).not.toBeNull();
+          expect(btn.querySelector('[data-script="iast"]')).toBeNull();
+        }
+      }
+      fireEvent.click(screen.getAllByTestId("quiz-option").find((b) => b.getAttribute("data-option-id") === q.correctOptionId)!);
+      fireEvent.click(screen.getByTestId("quiz-next"));
+    }
   });
 
   it("'try a new set' produces a different deterministic quiz", () => {

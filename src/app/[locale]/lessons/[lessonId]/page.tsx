@@ -5,7 +5,7 @@ import { SymbolTile } from "@/components/alphabet/SymbolTile";
 import { ProvenanceBadge } from "@/components/content/ProvenanceBadge";
 import { QuizRunner } from "@/components/learn/QuizRunner";
 import { ALPHABET_PROVENANCE, getSymbol } from "@/modules/devanagari/alphabet";
-import { LESSONS, LESSON_PASS_SCORE, getLesson } from "@/modules/devanagari/lessons";
+import { LESSONS, LESSON_PASS_SCORE, LESSON_QUIZ_QUESTIONS, getLesson } from "@/modules/devanagari/lessons";
 import { format, getDictionary, isLocale } from "@/modules/i18n";
 
 export function generateStaticParams() {
@@ -49,7 +49,7 @@ export default async function LessonPage({ params }: PageProps<"/[locale]/lesson
       <section aria-labelledby="h-quiz" className="mt-10">
         <h2 id="h-quiz" className="text-sm font-semibold text-gold">{dict.lessons.quizTitle}</h2>
         <p className="mb-3 mt-1 text-xs text-parchment">{format(dict.quiz.notPassed, { pass: LESSON_PASS_SCORE })}</p>
-        <QuizRunner symbolIds={lesson.symbolIds} lessonId={lesson.id} quizKey={`lesson:${lesson.id}`} count={10} />
+        <QuizRunner symbolIds={lesson.symbolIds} lessonId={lesson.id} quizKey={`lesson:${lesson.id}`} count={LESSON_QUIZ_QUESTIONS} />
       </section>
     </div>
   );
