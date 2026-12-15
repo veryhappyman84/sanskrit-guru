@@ -480,5 +480,41 @@ select set_config('request.jwt.claim.sub', :R1, false);
 select t.ok((select count(*) from public.content_revisions) > 0, 'A006-05 reviewers can read revision history');
 reset role;
 
+-- =====================================================================
+-- SEC-021  Internal helpers are not callable by clients
+-- =====================================================================
+set role authenticated;
+select set_config('request.jwt.claim.sub', :R1, false);
+select t.expect_error($$select public.content_editors('lessons', '30000000-0000-0000-0000-0000000000f1')$$, '42501',
+  'SEC021-01 reviewer cannot call content_editors() (no editor UUID disclosure)');
+select set_config('request.jwt.claim.sub', :A, false);
+select t.expect_error($$select public.content_editors('lessons', '30000000-0000-0000-0000-0000000000f1')$$, '42501',
+  'SEC021-02 learner cannot call content_editors()');
+select t.expect_error(format($$select public.role_of(%L)$$, :R1), '42501',
+  'SEC021-03 clients cannot look up other users'' roles via role_of()');
+select t.expect_error($$select public.is_privileged()$$, '42501', 'SEC021-04 is_privileged() not callable by clients');
+select t.expect_error($$select public.current_actor()$$, '42501', 'SEC021-05 current_actor() not callable by clients');
+select t.expect_error($$select public.record_revision()$$, '42501', 'SEC021-06 trigger functions not callable by clients');
+select t.ok((select public.current_app_role()) = 'learner', 'SEC021-07 current_app_role() still works for RLS');
+reset role;
+set role anon;
+select set_config('request.jwt.claim.sub', '', false);
+select t.expect_error($$select public.content_editors('lessons', '30000000-0000-0000-0000-0000000000f1')$$, '42501',
+  'SEC021-08 anon cannot call content_editors()');
+reset role;
+select t.ok(
+  (select count(*) from information_schema.routine_privileges
+    where routine_schema = 'public' and grantee in ('anon', 'authenticated', 'PUBLIC') and privilege_type = 'EXECUTE'
+      and routine_name <> 'current_app_role') = 0,
+  'SEC021-09 no function except current_app_role() is executable by clients');
+select t.ok((select prosecdef from pg_proc where proname = 'review_guard') and (select prosecdef from pg_proc where proname = 'guard_profile'),
+  'SEC021-10 trigger logic runs as SECURITY DEFINER');
+-- The review workflow (A002, SRV, ORD above) ran after these privilege changes, proving triggers still work.
+
+-- SEC-022 (constraint part; the upgrade scenario is in upgrade_test.sql)
+select t.expect_error($$insert into public.content_revisions (table_name, row_id, revision, validation_status, snapshot)
+  values ('lessons', '30000000-0000-0000-0000-000000000001', 1, 'unverified', '{}')$$, '23514',
+  'SEC022-01 new history rows must carry change_kind and initiator_type');
+
 \set QUIET off
 select 'ALL DATABASE CHECKS PASSED' as result;
