@@ -2,7 +2,45 @@
 
 All notable changes to this project are documented here. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [Unreleased] — Stage 00.1: final conditions
+## [Unreleased] — Stage 01.1: audit remediation
+
+### Security
+- SEC-021: migration `20261215000400_sec021_sec022.sql` revokes client EXECUTE on internal functions (`content_editors`, `role_of`, `is_privileged`, `current_actor`, trigger functions…); guard triggers run as SECURITY DEFINER; only `current_app_role()` stays client-callable.
+- SEC-022: legacy revisions with `change_kind IS NULL` count as content edits for reviewer independence; new revisions must carry `change_kind` and `initiator_type`. Upgrade test path in `scripts/verify-migrations.sh` (UPG-01…06).
+
+### Added
+- Progress export and import (local JSON, `formatVersion` 1) with strict validation, preview and explicit confirmation (A01-004).
+- Playwright WebKit project with an iPhone 13 profile and CI job `e2e-webkit` (A01-003).
+- Exhaustive exercise audit test over the full dataset and 25 seeds (A01-002).
+- `docs/LINGUISTIC_REVIEW_CHECKLIST.md` (A01-006).
+
+### Fixed
+- Progress integrity (A01-001): impossible or malformed quiz results are rejected, duplicates ignored, invalid stored results dropped with a notice.
+- Exercise ambiguities (A01-002): ॐ in IAST→sign, conjunct/consonant and vowel-sign/vowel classification, semivowel/sibilant place overlaps, answer-revealing option ids, marks without the dotted circle, digits mixed with letters.
+- README no longer claims the foundation tag exists (A01-005).
+
+## Stage 01: Devanagari Academy
+
+### Added
+- Devanagari dataset: 88 symbols (14 vowels, 33 consonants by traditional group, 13 vowel signs, 6 special signs, 10 digits, 12 conjuncts) with stable ids, Unicode, IAST, articulation data, en/ru texts and provenance.
+- Alphabet explorer with the 5×5 varga table, and 88 symbol pages (syllable tables, components, words from the reference list).
+- 13-lesson path with deterministic 10-question quizzes (pass at 80 %), free practice with 6 exercise types, flashcards (Leitner boxes).
+- Writing studio: touch, mouse and stylus; undo, redo, clear, replay; illustrative tracing guide; keyboard shortcuts.
+- Local, versioned progress (learned signs, lessons, quiz results, mistakes, flashcards, writing practice) with migration, validation and reset.
+- Global Devanagari/IAST switch; English and Russian UI.
+- Content-status labels and page; development-preview banner.
+- "Sacred Futurism" design: night navy, antique gold, ivory, yantra geometry; bottom navigation on phones.
+- Self-hosted fonts: Noto Sans Devanagari, plus Noto Sans for IAST and Cyrillic (D-16).
+- Tests: unit and component (Vitest), E2E desktop and mobile (Playwright `mobile` project), font-coverage and contrast checks in CI.
+- Screenshots: `docs/screenshots/stage-01/` (44 images). Docs: DEVANAGARI_ACADEMY.md, FONTS.md.
+
+### Fixed
+- zod JIT probe violated the enforced CSP in the browser (`jitless` mode).
+
+### Not done in this environment
+- Tag `v0.1.0-foundation` could not be pushed (proxy 403); see OPEN_ISSUES B-1.
+
+## Stage 00.1: final conditions
 
 ### Security
 - Migration `20261215000300_review_attribution.sql`. Only a human reviewer in their own session can verify, reject or publish; the server and AI pipelines never can (negative tests for impersonation via reviewer id, on-behalf and forged JWT subject).

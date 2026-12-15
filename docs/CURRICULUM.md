@@ -20,6 +20,9 @@ These one-line characterizations are deliberately general and must be confirmed 
 ## Learning path
 
 ### Level 0: Foundation (Devanagari and sounds)
+
+*Implemented in Stage 01 as an unreviewed development preview: 13 lessons, see DEVANAGARI_ACADEMY.md.*
+
 1. Sanskrit sound system: places of articulation (velar, palatal, retroflex, dental, labial). Short and long vowels.
 2. Vowels (independent forms) and their IAST equivalents.
 3. Consonants grouped by place and manner (varga order). The inherent vowel *a*.

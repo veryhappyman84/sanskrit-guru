@@ -23,7 +23,21 @@ export default defineConfig({
   projects: [
     {
       name: "chromium",
+      testIgnore: /\.(mobile|webkit)\.spec\.ts$/,
       use: { ...devices["Desktop Chrome"], launchOptions: { executablePath } },
+    },
+    {
+      // Chromium-based phone profile (touch enabled; CDP-based touch tests live here).
+      name: "mobile",
+      testMatch: /\.mobile\.spec\.ts$/,
+      use: { ...devices["Pixel 7"], launchOptions: { executablePath } },
+    },
+    {
+      // A01-003: Safari engine (Playwright WebKit) with an iPhone profile. Emulation, not a physical device.
+      // Needs `npx playwright install webkit`; runs in CI (job "e2e-webkit"), selected with --project=webkit.
+      name: "webkit",
+      testMatch: /\.webkit\.spec\.ts$/,
+      use: { ...devices["iPhone 13"] },
     },
   ],
   webServer: {

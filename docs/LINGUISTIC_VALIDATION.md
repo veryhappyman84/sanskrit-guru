@@ -69,3 +69,7 @@ Edition, publisher and year are left **empty** (`null`) on purpose, and `bibliog
 2. The reviewer checks entries against the cited sources and sets `checkedAgainstSource: true` with a locator (page or entry).
 3. The reviewer verifies them **in their own authenticated session**. The database records the reviewer's identity, the timestamp and the revision. Neither the server nor AI can do this step.
 4. Any later change creates a new revision and resets the status to `unverified` automatically.
+
+## Review checklist
+
+The items a human reviewer must check before Academy content can be marked human-reviewed are in [LINGUISTIC_REVIEW_CHECKLIST.md](LINGUISTIC_REVIEW_CHECKLIST.md). No review has been performed; the reviewer is TBD.

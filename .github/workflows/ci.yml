@@ -33,6 +33,12 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm run typecheck
+      - name: Colour contrast (WCAG AA)
+        run: npm run check:contrast
+      - name: Font glyph coverage (Devanagari, IAST, Cyrillic)
+        run: |
+          python3 -m pip install --quiet fonttools brotli
+          npm run check:fonts
       - run: npm test
       - run: npm run build
       - uses: actions/upload-artifact@v4
@@ -64,6 +70,31 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: playwright-report
+          path: playwright-report
+          retention-days: 7
+
+  e2e-webkit:
+    name: E2E WebKit (iPhone profile)
+    needs: quality
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with:
+          name: next-build
+          path: .next
+      - run: npx playwright install --with-deps webkit
+      - run: npm run test:e2e:webkit
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report-webkit
           path: playwright-report
           retention-days: 7
 

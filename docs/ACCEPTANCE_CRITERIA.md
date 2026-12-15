@@ -1,4 +1,4 @@
-# Acceptance Criteria — Stage 00 / 00.1
+# Acceptance Criteria — Stage 00 / 00.1 / 01 / 01.1
 
 Status values: ✅ met (with evidence) · ⏳ pending (depends on CI or a reviewer) · ❌ not met.
 Only observed results are recorded. CI evidence is added to the PR and the stage report.
@@ -37,6 +37,33 @@ Only observed results are recorded. CI evidence is added to the PR and the stage
 | Server edits attributed (user / system), reason required, revision bump, reset; `last_edited_by` NULL without a trusted user; previous editors kept; no self-review bypass | `rls_test.sql` SRV-01…12 |
 | Linguistic validation and Supabase integration limitations documented | LINGUISTIC_VALIDATION.md, DATA_MODEL.md |
 | All checks re-run; final SHA and CI reported | stage report |
+
+## Stage 01 — Devanagari Academy
+
+| Item | Criterion | Evidence |
+| --- | --- | --- |
+| D01.1 | 14 vowels (common/rare), 33 consonants by group, 13 vowel signs, 6 special signs, 10 digits, 12 conjuncts; stable ids, Unicode, IAST, category, en/ru texts, provenance, status | `alphabet.test.ts` |
+| D01.2 | Navy/charcoal, antique gold, ivory; restrained geometry; WCAG AA contrast; keyboard focus; mobile-first navigation; self-hosted fonts with documented licenses | `check:contrast`, `check:fonts`, FONTS.md, screenshots, `academy.mobile.spec.ts` |
+| D01.3 | Vowel, consonant, vowel-sign and special-sign pages; symbol pages with articulation, description, examples, script switching; no verified-pronunciation claims | `academy.spec.ts` (alphabet explorer), `alphabet.test.ts` |
+| D01.4 | Drawing with touch, mouse and stylus; clear, undo, redo, replay; illustrative guide labelled; no assessment claims | `WritingStudio.test.tsx`, `drawing.test.ts`, `academy.spec.ts`, `academy.mobile.spec.ts` |
+| D01.5 | Recognition, Devanagari→IAST, IAST→Devanagari, classification, consonant groups, vowel signs, syllable reading; multiple choice; immediate feedback; deterministic, no AI | `exercises.test.ts`, `QuizRunner.test.tsx`, `academy.spec.ts` |
+| D01.6 | Local versioned progress: lessons, learned symbols, quiz scores, mistakes; reset; repeat practice | `progress.test.ts`, `academy.spec.ts` |
+| D01.7 | Four labels (reference-derived, AI-generated, developer fixture, human-reviewed); preview banner; DB safeguards unchanged | `academy.spec.ts`, `/content`, DB checks 97/97 |
+| D01.8 | All existing tests and all four CI jobs pass | stage report |
+
+## Stage 01.1 — audit remediation
+
+| Item | Criterion | Evidence |
+| --- | --- | --- |
+| SEC-021 | Clients cannot call `content_editors()` or other internal functions; review guard still works | `rls_test.sql` SEC021-01…10, all earlier DB checks pass with the migration |
+| SEC-022 | Legacy revisions without `change_kind` cannot bypass reviewer independence | SEC022-01, `upgrade_post.sql` UPG-01…06 |
+| A01-001 | Impossible or malformed quiz results rejected; duplicates do not inflate progress; trust note documented | `progress.test.ts` |
+| A01-002 | Exactly one unambiguous correct answer for every question over the full dataset and multiple seeds | `exercises.audit.test.ts` |
+| A01-003 | WebKit (iPhone profile) E2E for the listed areas | CI `e2e-webkit` |
+| A01-004 | Versioned export/import, strict validation, preview, explicit confirmation, no network | `progress-transfer.test.ts`, `ProgressBackup.test.tsx`, E2E backup tests |
+| A01-005 | README tag status, OPEN_ISSUES, CHANGELOG, this file updated | docs |
+| A01-006 | Unreviewed content labelled; checklist exists; no fabricated review | `LINGUISTIC_REVIEW_CHECKLIST.md` |
+| — | All existing and new tests and all CI jobs pass | stage report |
 
 ## Out of scope
 

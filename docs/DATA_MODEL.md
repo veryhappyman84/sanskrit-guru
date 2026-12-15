@@ -100,9 +100,15 @@ Supabase grants broad default privileges. The RLS migration **revokes all** priv
   3. **Defence in depth:** the trigger `guard_profile` rejects any client-side role change even if a future migration grants the column by mistake. This is tested by granting the column temporarily.
   4. Role changes are server-only (`service_role`). Admins do not change roles from a browser session either.
 
+### Function privileges (SEC-021, SEC-022)
+
+- Clients (`public`, `anon`, `authenticated`) cannot execute internal functions (`content_editors`, `role_of`, `is_privileged`, `invoker_role`, `current_actor`, `current_initiator`, trigger functions). Editor UUIDs are therefore not disclosed. Only `current_app_role()` (the caller's own role) stays callable. New functions get no client EXECUTE by default.
+- `review_guard` and `guard_profile` run as `SECURITY DEFINER`, so they keep working without client EXECUTE rights. `invoker_role()` reads `current_setting('role')`, which still reports the caller's role inside a definer function.
+- `content_editors()` treats revisions with `change_kind IS NULL` (written before Stage 00.1 attribution) as content edits, so legacy editors cannot review their own work. New revisions must carry `change_kind` and `initiator_type` (CHECK constraint, `NOT VALID` so legacy rows remain).
+
 ## Tests (`npm run db:verify`)
 
-The tests run on plain PostgreSQL 16 with stubs for Supabase's `auth.uid()`, `anon`, `authenticated` and `service_role`, and with Supabase-like default privileges. There are 97 checks: fixtures (1), A-001 (21), A-002 (48), server attribution SRV (12), curriculum order ORD (10), A-006 (5). They cover legitimate updates, escalation attempts, cross-user access, forged reviewer identity, self-review, editing verified content, publication rules, AI output immutability and revision history. They are run in CI by the `db-migrations` job.
+The tests run on plain PostgreSQL 16 with stubs for Supabase's `auth.uid()`, `anon`, `authenticated` and `service_role`, and with Supabase-like default privileges. There are 114 checks: a fresh install with 108 checks — fixtures (1), A-001 (21), A-002 (48), server attribution SRV (12), curriculum order ORD (10), A-006 (5), SEC-021 (10), SEC-022 (1) — and an upgrade path (6, UPG-01…06) that applies the migrations up to `000200`, creates legacy revisions without `change_kind`, then applies the rest. They cover legitimate updates, escalation attempts, cross-user access, forged reviewer identity, self-review, editing verified content, publication rules, AI output immutability and revision history. They are run in CI by the `db-migrations` job.
 
 Limitation: this is not a real Supabase instance. The tests must be re-run against the real project in Stage 02 (OPEN_ISSUES).
 
