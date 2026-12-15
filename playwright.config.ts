@@ -23,7 +23,14 @@ export default defineConfig({
   projects: [
     {
       name: "chromium",
+      testIgnore: /\.mobile\.spec\.ts$/,
       use: { ...devices["Desktop Chrome"], launchOptions: { executablePath } },
+    },
+    {
+      // Chromium-based phone profile (touch enabled). WebKit is not installed in CI to keep it fast.
+      name: "mobile",
+      testMatch: /\.mobile\.spec\.ts$/,
+      use: { ...devices["Pixel 7"], launchOptions: { executablePath } },
     },
   ],
   webServer: {

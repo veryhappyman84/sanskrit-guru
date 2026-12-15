@@ -33,6 +33,12 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm run typecheck
+      - name: Colour contrast (WCAG AA)
+        run: npm run check:contrast
+      - name: Font glyph coverage (Devanagari, IAST, Cyrillic)
+        run: |
+          python3 -m pip install --quiet fonttools brotli
+          npm run check:fonts
       - run: npm test
       - run: npm run build
       - uses: actions/upload-artifact@v4

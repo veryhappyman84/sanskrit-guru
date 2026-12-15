@@ -33,11 +33,11 @@ test("CSP headers are present on pages", async ({ request }) => {
   expect(reportOnly).not.toContain("unsafe-inline");
 });
 
-for (const locale of ["en", "ru"]) {
-  test(`app hydrates and works under the enforced CSP (${locale})`, async ({ page }, testInfo) => {
-    await page.goto(`/${locale}`);
-    await page.getByRole("button", { name: "IAST" }).click();
-    await expect(page.getByTestId("script-words")).toHaveAttribute("data-script", "iast");
+for (const [locale, path] of [["en", "/alphabet"], ["ru", "/alphabet"], ["en", "/write/c-ka"], ["en", "/lessons/l01-simple-vowels"]]) {
+  test(`app hydrates and works under the enforced CSP (${locale}${path})`, async ({ page }, testInfo) => {
+    await page.goto(`/${locale}${path}`);
+    await page.getByTestId("script-switch").getByRole("button", { name: "IAST" }).click();
+    await expect(page.getByTestId("script-switch").getByRole("button", { name: "IAST" })).toHaveAttribute("aria-pressed", "true");
 
     const all = await violations(page);
     const enforced = all.filter((v) => v.disposition === "enforce");
@@ -46,7 +46,7 @@ for (const locale of ["en", "ru"]) {
       type: "csp-report-only-violations",
       description: `${reported.length} (${[...new Set(reported.map((v) => v.directive))].join(", ") || "none"})`,
     });
-    console.log(`[csp] /${locale}: enforced=${enforced.length} report-only=${reported.length}`);
+    console.log(`[csp] /${locale}${path}: enforced=${enforced.length} report-only=${reported.length}`);
     expect(enforced).toEqual([]);
   });
 }

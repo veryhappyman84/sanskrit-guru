@@ -35,21 +35,18 @@ test.describe("smoke", () => {
     });
   });
 
-  test("English home renders shell and script preview", async ({ page }) => {
+  test("English home renders shell and lesson path", async ({ page }) => {
     await page.goto("/en");
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Learn Sanskrit, step by step");
-    await expect(page.getByText("नमस्ते")).toBeVisible();
-
-    await page.getByRole("button", { name: "IAST" }).click();
-    await expect(page.getByText("saṃskṛtam")).toBeVisible();
-    await expect(page.getByTestId("script-words")).toHaveAttribute("data-script", "iast");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Read Sanskrit in its own script");
+    await expect(page.getByTestId("home-cta")).toHaveText("Start lesson 1");
+    await expect(page.getByTestId("lesson-list").locator("li")).toHaveCount(13);
   });
 
   test("Russian home renders and language switch works", async ({ page }) => {
     await page.goto("/ru");
     await expect(page.locator("html")).toHaveAttribute("lang", "ru");
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Изучайте санскрит шаг за шагом");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Читайте санскрит его собственным письмом");
 
     await page.getByRole("link", { name: "English" }).click();
     await expect(page).toHaveURL(/\/en$/);
