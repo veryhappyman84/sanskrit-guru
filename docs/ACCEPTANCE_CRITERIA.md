@@ -1,4 +1,4 @@
-# Acceptance Criteria — Stage 00 / 00.1 / 01
+# Acceptance Criteria — Stage 00 / 00.1 / 01 / 01.1
 
 Status values: ✅ met (with evidence) · ⏳ pending (depends on CI or a reviewer) · ❌ not met.
 Only observed results are recorded. CI evidence is added to the PR and the stage report.
@@ -50,6 +50,20 @@ Only observed results are recorded. CI evidence is added to the PR and the stage
 | D01.6 | Local versioned progress: lessons, learned symbols, quiz scores, mistakes; reset; repeat practice | `progress.test.ts`, `academy.spec.ts` |
 | D01.7 | Four labels (reference-derived, AI-generated, developer fixture, human-reviewed); preview banner; DB safeguards unchanged | `academy.spec.ts`, `/content`, DB checks 97/97 |
 | D01.8 | All existing tests and all four CI jobs pass | stage report |
+
+## Stage 01.1 — audit remediation
+
+| Item | Criterion | Evidence |
+| --- | --- | --- |
+| SEC-021 | Clients cannot call `content_editors()` or other internal functions; review guard still works | `rls_test.sql` SEC021-01…10, all earlier DB checks pass with the migration |
+| SEC-022 | Legacy revisions without `change_kind` cannot bypass reviewer independence | SEC022-01, `upgrade_post.sql` UPG-01…06 |
+| A01-001 | Impossible or malformed quiz results rejected; duplicates do not inflate progress; trust note documented | `progress.test.ts` |
+| A01-002 | Exactly one unambiguous correct answer for every question over the full dataset and multiple seeds | `exercises.audit.test.ts` |
+| A01-003 | WebKit (iPhone profile) E2E for the listed areas | CI `e2e-webkit` |
+| A01-004 | Versioned export/import, strict validation, preview, explicit confirmation, no network | `progress-transfer.test.ts`, `ProgressBackup.test.tsx`, E2E backup tests |
+| A01-005 | README tag status, OPEN_ISSUES, CHANGELOG, this file updated | docs |
+| A01-006 | Unreviewed content labelled; checklist exists; no fabricated review | `LINGUISTIC_REVIEW_CHECKLIST.md` |
+| — | All existing and new tests and all CI jobs pass | stage report |
 
 ## Out of scope
 

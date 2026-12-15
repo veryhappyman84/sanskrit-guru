@@ -68,7 +68,7 @@ zod 4 tests whether `new Function()` is allowed in order to enable a faster vali
 
 ## Database (A-001, A-002)
 
-See DATA_MODEL.md: deny-by-default privileges, RLS, column-level grants, review-integrity triggers and 97 automated checks.
+See DATA_MODEL.md: deny-by-default privileges, RLS, column-level grants, review-integrity triggers, no client EXECUTE on internal functions (SEC-021) and 114 automated checks.
 
 - **Only a human reviewer in their own session can verify, reject or publish** (owner decision 1). The server, AI pipelines and migrations cannot. That includes acting "on behalf of" a reviewer, passing a reviewer id, and running as `service_role` with a forged JWT subject. All of these are covered by negative tests.
 - **Server writes are attributed** (on behalf of a user, or as system) and must state a reason. Independence is checked against the full edit history, so clearing `last_edited_by` through a system edit cannot be used to self-review (test SRV-07).
@@ -88,3 +88,7 @@ Authentication and sessions (Stage 02), rate limiting for AI endpoints (Stage 04
 ## Reporting
 
 Report vulnerabilities privately to the repository owner. Do not open public issues with exploit details.
+
+## Local progress is untrusted (A01-001, A01-004)
+
+Learner progress lives in browser storage and can be imported from a file. Both are under the user's full control. The app validates them for consistency, but they are **not** trusted evidence of achievement. Server-side XP, streaks or certificates (later stages) must be derived from server-verified events only. Import makes no network requests.

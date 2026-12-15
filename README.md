@@ -2,7 +2,7 @@
 
 An AI-assisted academy for learning Sanskrit: from the first letters of Devanagari to reading classical texts. It is planned to offer personalized lessons, interactive Devanagari practice, voice interaction, gamification, progress tracking and a library of classical texts.
 
-> **Status: Stage 01 (Devanagari Academy, development preview)** on top of the Stage 00/00.1 foundation (tag `v0.1.0-foundation`). This build has the architecture, tooling, a minimal app shell and a health endpoint. Learning features arrive in later stages (see [docs/ROADMAP.md](docs/ROADMAP.md)).
+> **Status: Stage 01 (Devanagari Academy, development preview)** with the Stage 01.1 audit fixes, on top of the Stage 00/00.1 foundation (merge commit `bf34e19` on `main`). The release tag `v0.1.0-foundation` has **not been created** on GitHub: creation is deferred by the owner (see [docs/OPEN_ISSUES.md](docs/OPEN_ISSUES.md) B-1). Implemented so far: the Devanagari Academy (alphabet, lessons, practice, flashcards, writing studio, local progress with export/import). All content is AI-generated and unreviewed. Further features arrive in later stages (see [docs/ROADMAP.md](docs/ROADMAP.md)).
 
 ## Tech stack
 
@@ -88,7 +88,7 @@ docs/                   Product, architecture, curriculum, data, AI, security do
 - [Fonts and licenses](docs/FONTS.md)
 - [Screenshots (Stage 01)](docs/screenshots/stage-01/README.md)
 - [Transliteration](docs/TRANSLITERATION.md)
-- [Linguistic validation](docs/LINGUISTIC_VALIDATION.md)
+- [Linguistic validation](docs/LINGUISTIC_VALIDATION.md) and the [review checklist](docs/LINGUISTIC_REVIEW_CHECKLIST.md)
 - [AI gateway](docs/AI_GATEWAY.md)
 - [Security](docs/SECURITY.md)
 - [Acceptance criteria](docs/ACCEPTANCE_CRITERIA.md)

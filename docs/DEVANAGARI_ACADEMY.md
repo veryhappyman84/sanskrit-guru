@@ -50,6 +50,10 @@ Each symbol has: Unicode text and code points, IAST, category, localized name, e
 
 Feedback with a localized explanation appears immediately after each answer. Lesson quizzes are seeded from the lesson id and the attempt number, so the same attempt always gives the same questions. E2E tests use this to compute the answers independently. Free practice uses a time-based key.
 
+### Correctness rules (A01-002)
+
+Every question has exactly one correct option and no two options look alike. Option ids never reveal the answer. Ambiguous cases are excluded: ॐ is not asked IAST→sign (oṃ can also be written ओं), classification never offers "consonant" for a conjunct or "vowel" for a vowel sign, and group questions never offer a stop group with the same place as the semivowel or sibilant asked about. Digits are compared only with digits. `exercises.audit.test.ts` checks every symbol × every applicable type × 25 seeds against an independent oracle (the transliterator).
+
 Keyboard: keys 1–4 choose an answer. Focus moves to the "next" button, so Enter continues.
 
 ## Progress (D01.6)
@@ -67,6 +71,20 @@ Keyboard: keys 1–4 choose an answer. Focus moves to the "next" button, so Ente
 - Unknown symbol or lesson ids are dropped (ids are stable, so this should not happen).
 - If storage is unavailable (private mode, quota), the app keeps working in memory and shows a warning.
 - Reset asks for confirmation. No account, no cloud, no Supabase (Stage 02).
+- **Integrity (A01-001).** Each quiz result is validated: `correct ≤ total`, `score = round(correct / total × 100)`, total 1–50, known type, known lesson id with exactly 10 questions, ISO timestamp not in the future, mistakes consistent with the wrong answers. Impossible results are rejected; a result with an id already stored is ignored, so repeated submissions cannot inflate progress. Invalid stored results are dropped on load, with a notice ("repaired").
+- **Trust.** Local progress is **not trusted evidence of achievement**. Anyone can edit browser storage or craft a file. Future server-side XP, streaks or certificates must be computed from server-verified events, never from imported or local progress.
+
+### Export and import (A01-004)
+
+`src/modules/devanagari/progress-transfer.ts` and `ProgressBackup` on the progress page.
+
+```json
+{ "format": "sanskrit-guru-progress", "formatVersion": 1, "exportedAt": "<ISO>", "progress": { "version": 1, … } }
+```
+
+- Export downloads `sanskrit-guru-progress-YYYY-MM-DD.json` (Blob, no network).
+- Import reads a local file (max 512 KB) and validates it strictly: format name, format version, the progress schema (no unknown keys, unique ids, known symbols and lessons, every completed lesson backed by a passing result) and no future dates. Errors: `too_large`, `not_json`, `wrong_format`, `unsupported_version`, `invalid_progress`, `future_timestamp`.
+- A valid file is shown as a preview (current vs file) with a warning. Progress is replaced only after "Replace my progress"; "Cancel" changes nothing.
 
 ## Writing studio (D01.4)
 

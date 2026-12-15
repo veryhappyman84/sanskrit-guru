@@ -16,6 +16,7 @@ Captured with `npm run screenshots` (Playwright, Chromium) against the productio
 | flashcards | [desktop](desktop-en-flashcards.jpg) | [mobile](mobile-en-flashcards.jpg) |
 | write | [desktop](desktop-en-write.jpg) | [mobile](mobile-en-write.jpg) |
 | progress | [desktop](desktop-en-progress.jpg) | [mobile](mobile-en-progress.jpg) |
+| progress: import preview (Stage 01.1) | [desktop](desktop-en-progress-import-preview.jpg) | — |
 | content | [desktop](desktop-en-content.jpg) | [mobile](mobile-en-content.jpg) |
 
 ## Russian
@@ -32,4 +33,7 @@ Captured with `npm run screenshots` (Playwright, Chromium) against the productio
 | flashcards | [desktop](desktop-ru-flashcards.jpg) | [mobile](mobile-ru-flashcards.jpg) |
 | write | [desktop](desktop-ru-write.jpg) | [mobile](mobile-ru-write.jpg) |
 | progress | [desktop](desktop-ru-progress.jpg) | [mobile](mobile-ru-progress.jpg) |
+| progress: import preview (Stage 01.1) | — | [mobile](mobile-ru-progress-import-preview.jpg) |
 | content | [desktop](desktop-ru-content.jpg) | [mobile](mobile-ru-content.jpg) |
+
+Stage 01.1: the four progress screenshots were regenerated (new backup section) and two import-preview screenshots were added. Screenshots are taken in Chromium.

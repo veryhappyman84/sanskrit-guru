@@ -2,7 +2,24 @@
 
 All notable changes to this project are documented here. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [Unreleased] — Stage 01: Devanagari Academy
+## [Unreleased] — Stage 01.1: audit remediation
+
+### Security
+- SEC-021: migration `20261215000400_sec021_sec022.sql` revokes client EXECUTE on internal functions (`content_editors`, `role_of`, `is_privileged`, `current_actor`, trigger functions…); guard triggers run as SECURITY DEFINER; only `current_app_role()` stays client-callable.
+- SEC-022: legacy revisions with `change_kind IS NULL` count as content edits for reviewer independence; new revisions must carry `change_kind` and `initiator_type`. Upgrade test path in `scripts/verify-migrations.sh` (UPG-01…06).
+
+### Added
+- Progress export and import (local JSON, `formatVersion` 1) with strict validation, preview and explicit confirmation (A01-004).
+- Playwright WebKit project with an iPhone 13 profile and CI job `e2e-webkit` (A01-003).
+- Exhaustive exercise audit test over the full dataset and 25 seeds (A01-002).
+- `docs/LINGUISTIC_REVIEW_CHECKLIST.md` (A01-006).
+
+### Fixed
+- Progress integrity (A01-001): impossible or malformed quiz results are rejected, duplicates ignored, invalid stored results dropped with a notice.
+- Exercise ambiguities (A01-002): ॐ in IAST→sign, conjunct/consonant and vowel-sign/vowel classification, semivowel/sibilant place overlaps, answer-revealing option ids, marks without the dotted circle, digits mixed with letters.
+- README no longer claims the foundation tag exists (A01-005).
+
+## Stage 01: Devanagari Academy
 
 ### Added
 - Devanagari dataset: 88 symbols (14 vowels, 33 consonants by traditional group, 13 vowel signs, 6 special signs, 10 digits, 12 conjuncts) with stable ids, Unicode, IAST, articulation data, en/ru texts and provenance.
