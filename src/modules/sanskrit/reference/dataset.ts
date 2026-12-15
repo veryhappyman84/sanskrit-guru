@@ -9,7 +9,7 @@
  * Nothing here is "linguistically verified" unless review.status === "verified"
  * by a human reviewer, which the provenance schema enforces.
  */
-import { z } from "zod";
+import { z } from "@/modules/config/zod";
 import { materialProvenanceSchema, type MaterialProvenance } from "@/modules/content/provenance";
 import { getSource } from "@/modules/content/sources";
 import raw from "./entries.json";

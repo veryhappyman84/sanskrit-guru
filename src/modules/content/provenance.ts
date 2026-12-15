@@ -12,7 +12,7 @@
  * - Public-domain / licensed material must cite at least one registered source.
  * - Any content change creates a new revision and resets review to "unverified".
  */
-import { z } from "zod";
+import { z } from "@/modules/config/zod";
 
 export const MATERIAL_ORIGINS = [
   /** Written by the project's own authors. */

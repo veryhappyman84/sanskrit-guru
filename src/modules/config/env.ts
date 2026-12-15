@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from "@/modules/config/zod";
 
 /**
  * Server-side environment schema. All values are optional in Stage 00:

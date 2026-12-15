@@ -8,7 +8,7 @@
  * Copyrighted works are "reference-only": the project may follow their general
  * teaching approach but never reproduces their text, examples or exercises.
  */
-import { z } from "zod";
+import { z } from "@/modules/config/zod";
 import { LICENSE_IDS } from "./provenance";
 
 export const sourceSchema = z.object({
