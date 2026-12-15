@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+:root {
+  --background: #fffdf8;
+  --foreground: #1f1a14;
+  --muted: #6b6257;
+  --line: #e7dfd3;
+  --accent: #9a3412;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #14110e;
+    --foreground: #f1ebe3;
+    --muted: #a89d90;
+    --line: #2e2822;
+    --accent: #c2410c;
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  /* System fonts only: no runtime requests to third-party font CDNs. */
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans",
+    sans-serif;
+  --font-deva: "Noto Sans Devanagari", "Kohinoor Devanagari", "Devanagari Sangam MN", "Mangal",
+    "Nirmala UI", var(--font-sans);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}

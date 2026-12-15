@@ -1,0 +1,28 @@
+{
+  "meta": {
+    "title": "Sanskrit Guru AI",
+    "description": "An AI-assisted academy for learning Sanskrit: from Devanagari to classical texts."
+  },
+  "nav": {
+    "home": "Home",
+    "learn": "Learn",
+    "library": "Library",
+    "progress": "Progress",
+    "language": "Language"
+  },
+  "home": {
+    "heading": "Learn Sanskrit, step by step",
+    "intro": "From the first letters of Devanagari to reading classical texts. This is an early foundation build: lessons, AI tutor, voice and progress tracking will arrive in later stages.",
+    "sampleTitle": "Script preview",
+    "sampleCaption": "Every Sanskrit word can be shown in Devanagari or in IAST transliteration.",
+    "showDevanagari": "Devanagari",
+    "showIast": "IAST",
+    "comingSoon": "Coming in a later stage"
+  },
+  "status": {
+    "foundation": "Stage 00 — foundation build. Not for production use."
+  },
+  "footer": {
+    "aiNotice": "AI-generated Sanskrit content is marked as unverified until reviewed. Pronunciation accuracy is not verified."
+  }
+}
