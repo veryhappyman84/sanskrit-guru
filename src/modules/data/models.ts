@@ -3,7 +3,7 @@
  * (snake_case in SQL ↔ camelCase here). See docs/DATA_MODEL.md.
  */
 import type { Locale } from "@/modules/i18n/config";
-import type { ContentSource, ValidationStatus } from "@/modules/content/provenance";
+import type { MaterialOrigin, ReviewStatus } from "@/modules/content/provenance";
 import type { ScriptId } from "@/modules/sanskrit/script";
 
 export type UUID = string;
@@ -33,9 +33,19 @@ export interface Lesson {
   slug: string;
   orderIndex: number;
   title: Record<Locale, string>;
-  source: ContentSource;
-  validationStatus: ValidationStatus;
+  review: ReviewFields;
   published: boolean;
+}
+
+/** Review/provenance columns shared by all reviewable content (mirrors SQL). */
+export interface ReviewFields {
+  origin: Exclude<MaterialOrigin, "developer_fixture">;
+  sourceId: UUID | null;
+  authoredBy: UUID | null;
+  revision: number;
+  validationStatus: ReviewStatus;
+  reviewedBy: UUID | null;
+  reviewedAt: ISODateTime | null;
 }
 
 /** A Sanskrit string stored in both scripts. Devanagari is canonical. */
@@ -49,8 +59,7 @@ export interface VocabularyItem {
   lemma: SanskritText;
   gloss: Record<Locale, string>;
   partOfSpeech: string | null;
-  source: ContentSource;
-  validationStatus: ValidationStatus;
+  review: ReviewFields;
 }
 
 export type ProgressState = "not_started" | "in_progress" | "completed";

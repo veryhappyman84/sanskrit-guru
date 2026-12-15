@@ -34,7 +34,10 @@ export function createMockBackend(seed: MockSeed = {}): DataBackend {
       },
       async listPublishedLessons(courseId) {
         return lessons
-          .filter((l) => l.courseId === courseId && l.published)
+          // Mirrors SQL: only published AND verified lessons are visible to learners.
+          .filter(
+            (l) => l.courseId === courseId && l.published && l.review.validationStatus === "verified",
+          )
           .sort((a, b) => a.orderIndex - b.orderIndex);
       },
     },

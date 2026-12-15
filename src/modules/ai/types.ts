@@ -1,4 +1,4 @@
-import type { ContentProvenance } from "@/modules/content/provenance";
+import type { MaterialProvenance } from "@/modules/content/provenance";
 
 export type ProviderId = "openai" | "anthropic" | "ollama" | "mock";
 
@@ -44,5 +44,5 @@ export interface AIProvider {
 /** What the gateway returns: AI text is ALWAYS wrapped with provenance. */
 export interface AIGeneration {
   text: string;
-  provenance: ContentProvenance & { source: "ai_generated" };
+  provenance: MaterialProvenance & { origin: "ai_generated" };
 }

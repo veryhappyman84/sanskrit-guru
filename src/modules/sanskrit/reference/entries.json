@@ -1,0 +1,890 @@
+{
+  "schemaVersion": 1,
+  "description": "Transliteration reference dataset. See docs/LINGUISTIC_VALIDATION.md.",
+  "entries": [
+    {
+      "id": "ref-w001",
+      "kind": "word",
+      "devanagari": "नमस्ते",
+      "iast": "namaste",
+      "provenance": {
+        "origin": "ai_generated",
+        "contributors": [
+          {
+            "name": "Claude Opus 5.5 (AI coding agent)",
+            "kind": "ai",
+            "role": "author"
+          }
+        ],
+        "sources": [
+          {
+            "sourceId": "monier-williams-dictionary",
+            "checkedAgainstSource": false
+          }
+        ],
+        "license": {
+          "id": "unspecified",
+          "note": "Word form and IAST spelling recalled by an AI agent; not yet checked against the cited dictionary."
+        },
+        "review": {
+          "status": "unverified"
+        },
+        "aiCrossChecks": [],
+        "revisions": [
+          {
+            "revision": 1,
+            "at": "2026-12-15T00:00:00Z",
+            "by": "Claude Opus 5.5 (AI coding agent)",
+            "summary": "initial entry (Stage 00.1)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ref-w002",
+      "kind": "word",
+      "devanagari": "संस्कृतम्",
+      "iast": "saṃskṛtam",
+      "provenance": {
+        "origin": "ai_generated",
+        "contributors": [
+          {
+            "name": "Claude Opus 5.5 (AI coding agent)",
+            "kind": "ai",
+            "role": "author"
+          }
+        ],
+        "sources": [
+          {
+            "sourceId": "monier-williams-dictionary",
+            "checkedAgainstSource": false
+          }
+        ],
+        "license": {
+          "id": "unspecified",
+          "note": "Word form and IAST spelling recalled by an AI agent; not yet checked against the cited dictionary."
+        },
+        "review": {
+          "status": "unverified"
+        },
+        "aiCrossChecks": [],
+        "revisions": [
+          {
+            "revision": 1,
+            "at": "2026-12-15T00:00:00Z",
+            "by": "Claude Opus 5.5 (AI coding agent)",
+            "summary": "initial entry (Stage 00.1)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ref-w003",
+      "kind": "word",
+      "devanagari": "धर्मः",
+      "iast": "dharmaḥ",
+      "provenance": {
+        "origin": "ai_generated",
+        "contributors": [
+          {
+            "name": "Claude Opus 5.5 (AI coding agent)",
+            "kind": "ai",
+            "role": "author"
+          }
+        ],
+        "sources": [
+          {
+            "sourceId": "monier-williams-dictionary",
+            "checkedAgainstSource": false
+          }
+        ],
+        "license": {
+          "id": "unspecified",
+          "note": "Word form and IAST spelling recalled by an AI agent; not yet checked against the cited dictionary."
+        },
+        "review": {
+          "status": "unverified"
+        },
+        "aiCrossChecks": [],
+        "revisions": [
+          {
+            "revision": 1,
+            "at": "2026-12-15T00:00:00Z",
+            "by": "Claude Opus 5.5 (AI coding agent)",
+            "summary": "initial entry (Stage 00.1)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ref-w004",
+      "kind": "word",
+      "devanagari": "योगः",
+      "iast": "yogaḥ",
+      "provenance": {
+        "origin": "ai_generated",
+        "contributors": [
+          {
+            "name": "Claude Opus 5.5 (AI coding agent)",
+            "kind": "ai",
+            "role": "author"
+          }
+        ],
+        "sources": [
+          {
+            "sourceId": "monier-williams-dictionary",
+            "checkedAgainstSource": false
+          }
+        ],
+        "license": {
+          "id": "unspecified",
+          "note": "Word form and IAST spelling recalled by an AI agent; not yet checked against the cited dictionary."
+        },
+        "review": {
+          "status": "unverified"
+        },
+        "aiCrossChecks": [],
+        "revisions": [
+          {
+            "revision": 1,
+            "at": "2026-12-15T00:00:00Z",
+            "by": "Claude Opus 5.5 (AI coding agent)",
+            "summary": "initial entry (Stage 00.1)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ref-w005",
+      "kind": "word",
+      "devanagari": "कृष्ण",
+      "iast": "kṛṣṇa",
+      "provenance": {
+        "origin": "ai_generated",
+        "contributors": [
+          {
+            "name": "Claude Opus 5.5 (AI coding agent)",
+            "kind": "ai",
+            "role": "author"
+          }
+        ],
+        "sources": [
+          {
+            "sourceId": "monier-williams-dictionary",
+            "checkedAgainstSource": false
+          }
+        ],
+        "license": {
+          "id": "unspecified",
+          "note": "Word form and IAST spelling recalled by an AI agent; not yet checked against the cited dictionary."
+        },
+        "review": {
+          "status": "unverified"
+        },
+        "aiCrossChecks": [],
+        "revisions": [
+          {
+            "revision": 1,
+            "at": "2026-12-15T00:00:00Z",
+            "by": "Claude Opus 5.5 (AI coding agent)",
+            "summary": "initial entry (Stage 00.1)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ref-w006",
+      "kind": "word",
+      "devanagari": "गीता",
+      "iast": "gītā",
+      "provenance": {
+        "origin": "ai_generated",
+        "contributors": [
+          {
+            "name": "Claude Opus 5.5 (AI coding agent)",
+            "kind": "ai",
+            "role": "author"
+          }
+        ],
+        "sources": [
+          {
+            "sourceId": "monier-williams-dictionary",
+            "checkedAgainstSource": false
+          }
+        ],
+        "license": {
+          "id": "unspecified",
+          "note": "Word form and IAST spelling recalled by an AI agent; not yet checked against the cited dictionary."
+        },
+        "review": {
+          "status": "unverified"
+        },
+        "aiCrossChecks": [],
+        "revisions": [
+          {
+            "revision": 1,
+            "at": "2026-12-15T00:00:00Z",
+            "by": "Claude Opus 5.5 (AI coding agent)",
+            "summary": "initial entry (Stage 00.1)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ref-w007",
+      "kind": "word",
+      "devanagari": "ऋषि",
+      "iast": "ṛṣi",
+      "provenance": {
+        "origin": "ai_generated",
+        "contributors": [
+          {
+            "name": "Claude Opus 5.5 (AI coding agent)",
+            "kind": "ai",
+            "role": "author"
+          }
+        ],
+        "sources": [
+          {
+            "sourceId": "monier-williams-dictionary",
+            "checkedAgainstSource": false
+          }
+        ],
+        "license": {
+          "id": "unspecified",
+          "note": "Word form and IAST spelling recalled by an AI agent; not yet checked against the cited dictionary."
+        },
+        "review": {
+          "status": "unverified"
+        },
+        "aiCrossChecks": [],
+        "revisions": [
+          {
+            "revision": 1,
+            "at": "2026-12-15T00:00:00Z",
+            "by": "Claude Opus 5.5 (AI coding agent)",
+            "summary": "initial entry (Stage 00.1)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ref-w008",
+      "kind": "word",
+      "devanagari": "ज्ञानम्",
+      "iast": "jñānam",
+      "provenance": {
+        "origin": "ai_generated",
+        "contributors": [
+          {
+            "name": "Claude Opus 5.5 (AI coding agent)",
+            "kind": "ai",
+            "role": "author"
+          }
+        ],
+        "sources": [
+          {
+            "sourceId": "monier-williams-dictionary",
+            "checkedAgainstSource": false
+          }
+        ],
+        "license": {
+          "id": "unspecified",
+          "note": "Word form and IAST spelling recalled by an AI agent; not yet checked against the cited dictionary."
+        },
+        "review": {
+          "status": "unverified"
+        },
+        "aiCrossChecks": [],
+        "revisions": [
+          {
+            "revision": 1,
+            "at": "2026-12-15T00:00:00Z",
+            "by": "Claude Opus 5.5 (AI coding agent)",
+            "summary": "initial entry (Stage 00.1)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ref-w009",
+      "kind": "word",
+      "devanagari": "शान्तिः",
+      "iast": "śāntiḥ",
+      "provenance": {
+        "origin": "ai_generated",
+        "contributors": [
+          {
+            "name": "Claude Opus 5.5 (AI coding agent)",
+            "kind": "ai",
+            "role": "author"
+          }
+        ],
+        "sources": [
+          {
+            "sourceId": "monier-williams-dictionary",
+            "checkedAgainstSource": false
+          }
+        ],
+        "license": {
+          "id": "unspecified",
+          "note": "Word form and IAST spelling recalled by an AI agent; not yet checked against the cited dictionary."
+        },
+        "review": {
+          "status": "unverified"
+        },
+        "aiCrossChecks": [],
+        "revisions": [
+          {
+            "revision": 1,
+            "at": "2026-12-15T00:00:00Z",
+            "by": "Claude Opus 5.5 (AI coding agent)",
+            "summary": "initial entry (Stage 00.1)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ref-w010",
+      "kind": "word",
+      "devanagari": "अहम्",
+      "iast": "aham",
+      "provenance": {
+        "origin": "ai_generated",
+        "contributors": [
+          {
+            "name": "Claude Opus 5.5 (AI coding agent)",
+            "kind": "ai",
+            "role": "author"
+          }
+        ],
+        "sources": [
+          {
+            "sourceId": "monier-williams-dictionary",
+            "checkedAgainstSource": false
+          }
+        ],
+        "license": {
+          "id": "unspecified",
+          "note": "Word form and IAST spelling recalled by an AI agent; not yet checked against the cited dictionary."
+        },
+        "review": {
+          "status": "unverified"
+        },
+        "aiCrossChecks": [],
+        "revisions": [
+          {
+            "revision": 1,
+            "at": "2026-12-15T00:00:00Z",
+            "by": "Claude Opus 5.5 (AI coding agent)",
+            "summary": "initial entry (Stage 00.1)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ref-w011",
+      "kind": "word",
+      "devanagari": "ऐरावत",
+      "iast": "airāvata",
+      "provenance": {
+        "origin": "ai_generated",
+        "contributors": [
+          {
+            "name": "Claude Opus 5.5 (AI coding agent)",
+            "kind": "ai",
+            "role": "author"
+          }
+        ],
+        "sources": [
+          {
+            "sourceId": "monier-williams-dictionary",
+            "checkedAgainstSource": false
+          }
+        ],
+        "license": {
+          "id": "unspecified",
+          "note": "Word form and IAST spelling recalled by an AI agent; not yet checked against the cited dictionary."
+        },
+        "review": {
+          "status": "unverified"
+        },
+        "aiCrossChecks": [],
+        "revisions": [
+          {
+            "revision": 1,
+            "at": "2026-12-15T00:00:00Z",
+            "by": "Claude Opus 5.5 (AI coding agent)",
+            "summary": "initial entry (Stage 00.1)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ref-w012",
+      "kind": "word",
+      "devanagari": "औषधम्",
+      "iast": "auṣadham",
+      "provenance": {
+        "origin": "ai_generated",
+        "contributors": [
+          {
+            "name": "Claude Opus 5.5 (AI coding agent)",
+            "kind": "ai",
+            "role": "author"
+          }
+        ],
+        "sources": [
+          {
+            "sourceId": "monier-williams-dictionary",
+            "checkedAgainstSource": false
+          }
+        ],
+        "license": {
+          "id": "unspecified",
+          "note": "Word form and IAST spelling recalled by an AI agent; not yet checked against the cited dictionary."
+        },
+        "review": {
+          "status": "unverified"
+        },
+        "aiCrossChecks": [],
+        "revisions": [
+          {
+            "revision": 1,
+            "at": "2026-12-15T00:00:00Z",
+            "by": "Claude Opus 5.5 (AI coding agent)",
+            "summary": "initial entry (Stage 00.1)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ref-w013",
+      "kind": "word",
+      "devanagari": "पितॄन्",
+      "iast": "pitṝn",
+      "provenance": {
+        "origin": "ai_generated",
+        "contributors": [
+          {
+            "name": "Claude Opus 5.5 (AI coding agent)",
+            "kind": "ai",
+            "role": "author"
+          }
+        ],
+        "sources": [
+          {
+            "sourceId": "monier-williams-dictionary",
+            "checkedAgainstSource": false
+          }
+        ],
+        "license": {
+          "id": "unspecified",
+          "note": "Word form and IAST spelling recalled by an AI agent; not yet checked against the cited dictionary."
+        },
+        "review": {
+          "status": "unverified"
+        },
+        "aiCrossChecks": [],
+        "revisions": [
+          {
+            "revision": 1,
+            "at": "2026-12-15T00:00:00Z",
+            "by": "Claude Opus 5.5 (AI coding agent)",
+            "summary": "initial entry (Stage 00.1)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ref-w014",
+      "kind": "word",
+      "devanagari": "क्षत्रिय",
+      "iast": "kṣatriya",
+      "provenance": {
+        "origin": "ai_generated",
+        "contributors": [
+          {
+            "name": "Claude Opus 5.5 (AI coding agent)",
+            "kind": "ai",
+            "role": "author"
+          }
+        ],
+        "sources": [
+          {
+            "sourceId": "monier-williams-dictionary",
+            "checkedAgainstSource": false
+          }
+        ],
+        "license": {
+          "id": "unspecified",
+          "note": "Word form and IAST spelling recalled by an AI agent; not yet checked against the cited dictionary."
+        },
+        "review": {
+          "status": "unverified"
+        },
+        "aiCrossChecks": [],
+        "revisions": [
+          {
+            "revision": 1,
+            "at": "2026-12-15T00:00:00Z",
+            "by": "Claude Opus 5.5 (AI coding agent)",
+            "summary": "initial entry (Stage 00.1)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ref-w015",
+      "kind": "word",
+      "devanagari": "सोऽहम्",
+      "iast": "so'ham",
+      "provenance": {
+        "origin": "ai_generated",
+        "contributors": [
+          {
+            "name": "Claude Opus 5.5 (AI coding agent)",
+            "kind": "ai",
+            "role": "author"
+          }
+        ],
+        "sources": [
+          {
+            "sourceId": "monier-williams-dictionary",
+            "checkedAgainstSource": false
+          }
+        ],
+        "license": {
+          "id": "unspecified",
+          "note": "Word form and IAST spelling recalled by an AI agent; not yet checked against the cited dictionary."
+        },
+        "review": {
+          "status": "unverified"
+        },
+        "aiCrossChecks": [],
+        "revisions": [
+          {
+            "revision": 1,
+            "at": "2026-12-15T00:00:00Z",
+            "by": "Claude Opus 5.5 (AI coding agent)",
+            "summary": "initial entry (Stage 00.1)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ref-w016",
+      "kind": "word",
+      "devanagari": "ब्रह्मन्",
+      "iast": "brahman",
+      "provenance": {
+        "origin": "ai_generated",
+        "contributors": [
+          {
+            "name": "Claude Opus 5.5 (AI coding agent)",
+            "kind": "ai",
+            "role": "author"
+          }
+        ],
+        "sources": [
+          {
+            "sourceId": "monier-williams-dictionary",
+            "checkedAgainstSource": false
+          }
+        ],
+        "license": {
+          "id": "unspecified",
+          "note": "Word form and IAST spelling recalled by an AI agent; not yet checked against the cited dictionary."
+        },
+        "review": {
+          "status": "unverified"
+        },
+        "aiCrossChecks": [],
+        "revisions": [
+          {
+            "revision": 1,
+            "at": "2026-12-15T00:00:00Z",
+            "by": "Claude Opus 5.5 (AI coding agent)",
+            "summary": "initial entry (Stage 00.1)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ref-w017",
+      "kind": "word",
+      "devanagari": "प्रउग",
+      "iast": "praüga",
+      "provenance": {
+        "origin": "ai_generated",
+        "contributors": [
+          {
+            "name": "Claude Opus 5.5 (AI coding agent)",
+            "kind": "ai",
+            "role": "author"
+          }
+        ],
+        "sources": [
+          {
+            "sourceId": "monier-williams-dictionary",
+            "checkedAgainstSource": false
+          }
+        ],
+        "license": {
+          "id": "unspecified",
+          "note": "Word form and IAST spelling recalled by an AI agent; not yet checked against the cited dictionary."
+        },
+        "review": {
+          "status": "unverified"
+        },
+        "aiCrossChecks": [],
+        "revisions": [
+          {
+            "revision": 1,
+            "at": "2026-12-15T00:00:00Z",
+            "by": "Claude Opus 5.5 (AI coding agent)",
+            "summary": "initial entry (Stage 00.1)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ref-f001",
+      "kind": "rule_fixture",
+      "devanagari": "क्त",
+      "iast": "kta",
+      "note": "conjunct with virāma",
+      "provenance": {
+        "origin": "developer_fixture",
+        "contributors": [
+          {
+            "name": "Claude Opus 5.5 (AI coding agent)",
+            "kind": "ai",
+            "role": "author"
+          }
+        ],
+        "sources": [],
+        "license": {
+          "id": "unspecified",
+          "note": "Synthetic string exercising a conversion rule; makes no lexical claim."
+        },
+        "review": {
+          "status": "unverified"
+        },
+        "aiCrossChecks": [],
+        "revisions": [
+          {
+            "revision": 1,
+            "at": "2026-12-15T00:00:00Z",
+            "by": "Claude Opus 5.5 (AI coding agent)",
+            "summary": "initial entry (Stage 00.1)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ref-f002",
+      "kind": "rule_fixture",
+      "devanagari": "क्",
+      "iast": "k",
+      "note": "final virāma",
+      "provenance": {
+        "origin": "developer_fixture",
+        "contributors": [
+          {
+            "name": "Claude Opus 5.5 (AI coding agent)",
+            "kind": "ai",
+            "role": "author"
+          }
+        ],
+        "sources": [],
+        "license": {
+          "id": "unspecified",
+          "note": "Synthetic string exercising a conversion rule; makes no lexical claim."
+        },
+        "review": {
+          "status": "unverified"
+        },
+        "aiCrossChecks": [],
+        "revisions": [
+          {
+            "revision": 1,
+            "at": "2026-12-15T00:00:00Z",
+            "by": "Claude Opus 5.5 (AI coding agent)",
+            "summary": "initial entry (Stage 00.1)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ref-f003",
+      "kind": "rule_fixture",
+      "devanagari": "रामः । ॥",
+      "iast": "rāmaḥ | ||",
+      "note": "daṇḍa / double daṇḍa",
+      "provenance": {
+        "origin": "developer_fixture",
+        "contributors": [
+          {
+            "name": "Claude Opus 5.5 (AI coding agent)",
+            "kind": "ai",
+            "role": "author"
+          }
+        ],
+        "sources": [],
+        "license": {
+          "id": "unspecified",
+          "note": "Synthetic string exercising a conversion rule; makes no lexical claim."
+        },
+        "review": {
+          "status": "unverified"
+        },
+        "aiCrossChecks": [],
+        "revisions": [
+          {
+            "revision": 1,
+            "at": "2026-12-15T00:00:00Z",
+            "by": "Claude Opus 5.5 (AI coding agent)",
+            "summary": "initial entry (Stage 00.1)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ref-f004",
+      "kind": "rule_fixture",
+      "devanagari": "१२०",
+      "iast": "120",
+      "note": "Devanagari digits",
+      "provenance": {
+        "origin": "developer_fixture",
+        "contributors": [
+          {
+            "name": "Claude Opus 5.5 (AI coding agent)",
+            "kind": "ai",
+            "role": "author"
+          }
+        ],
+        "sources": [],
+        "license": {
+          "id": "unspecified",
+          "note": "Synthetic string exercising a conversion rule; makes no lexical claim."
+        },
+        "review": {
+          "status": "unverified"
+        },
+        "aiCrossChecks": [],
+        "revisions": [
+          {
+            "revision": 1,
+            "at": "2026-12-15T00:00:00Z",
+            "by": "Claude Opus 5.5 (AI coding agent)",
+            "summary": "initial entry (Stage 00.1)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ref-f005",
+      "kind": "rule_fixture",
+      "devanagari": "हँ",
+      "iast": "ham̐",
+      "note": "candrabindu",
+      "provenance": {
+        "origin": "developer_fixture",
+        "contributors": [
+          {
+            "name": "Claude Opus 5.5 (AI coding agent)",
+            "kind": "ai",
+            "role": "author"
+          }
+        ],
+        "sources": [],
+        "license": {
+          "id": "unspecified",
+          "note": "Synthetic string exercising a conversion rule; makes no lexical claim."
+        },
+        "review": {
+          "status": "unverified"
+        },
+        "aiCrossChecks": [],
+        "revisions": [
+          {
+            "revision": 1,
+            "at": "2026-12-15T00:00:00Z",
+            "by": "Claude Opus 5.5 (AI coding agent)",
+            "summary": "initial entry (Stage 00.1)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ref-f006",
+      "kind": "rule_fixture",
+      "devanagari": "अइ",
+      "iast": "aï",
+      "note": "a + i hiatus written with diaeresis",
+      "provenance": {
+        "origin": "developer_fixture",
+        "contributors": [
+          {
+            "name": "Claude Opus 5.5 (AI coding agent)",
+            "kind": "ai",
+            "role": "author"
+          }
+        ],
+        "sources": [],
+        "license": {
+          "id": "unspecified",
+          "note": "Synthetic string exercising a conversion rule; makes no lexical claim."
+        },
+        "review": {
+          "status": "unverified"
+        },
+        "aiCrossChecks": [],
+        "revisions": [
+          {
+            "revision": 1,
+            "at": "2026-12-15T00:00:00Z",
+            "by": "Claude Opus 5.5 (AI coding agent)",
+            "summary": "initial entry (Stage 00.1)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ref-f007",
+      "kind": "rule_fixture",
+      "devanagari": "ओं",
+      "iast": "oṃ",
+      "note": "Om spelled with letters (reversible, unlike ॐ)",
+      "provenance": {
+        "origin": "developer_fixture",
+        "contributors": [
+          {
+            "name": "Claude Opus 5.5 (AI coding agent)",
+            "kind": "ai",
+            "role": "author"
+          }
+        ],
+        "sources": [],
+        "license": {
+          "id": "unspecified",
+          "note": "Synthetic string exercising a conversion rule; makes no lexical claim."
+        },
+        "review": {
+          "status": "unverified"
+        },
+        "aiCrossChecks": [],
+        "revisions": [
+          {
+            "revision": 1,
+            "at": "2026-12-15T00:00:00Z",
+            "by": "Claude Opus 5.5 (AI coding agent)",
+            "summary": "initial entry (Stage 00.1)"
+          }
+        ]
+      }
+    }
+  ]
+}

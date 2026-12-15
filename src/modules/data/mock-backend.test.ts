@@ -15,8 +15,15 @@ const lesson = (id: string, orderIndex: number, published: boolean): Lesson => (
   slug: id,
   orderIndex,
   title: { en: id, ru: id },
-  source: "curated",
-  validationStatus: "verified",
+  review: {
+    origin: "project_original",
+    sourceId: null,
+    authoredBy: "author-1",
+    revision: 1,
+    validationStatus: published ? "verified" : "unverified",
+    reviewedBy: published ? "reviewer-1" : null,
+    reviewedAt: published ? "2026-01-01T00:00:00Z" : null,
+  },
   published,
 });
 

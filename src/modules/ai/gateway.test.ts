@@ -33,11 +33,11 @@ describe("AI gateway", () => {
     const gw = createAIGateway({ providers: [new MockProvider()], defaultProvider: "mock", now: fixedNow });
     const out = await gw.generate(request);
     expect(out.text).toBe("[mock:explanation] Explain sandhi");
-    expect(out.provenance).toEqual({
-      source: "ai_generated",
-      validationStatus: "unverified",
-      producedBy: "mock:mock-1",
-      producedAt: "2026-01-01T00:00:00.000Z",
+    expect(out.provenance).toMatchObject({
+      origin: "ai_generated",
+      contributors: [{ name: "mock:mock-1", kind: "ai", role: "author" }],
+      review: { status: "unverified" },
+      revisions: [{ revision: 1, at: "2026-01-01T00:00:00.000Z" }],
     });
   });
 
