@@ -6,7 +6,7 @@ Each stage ends with a pull request, a report and **explicit owner approval** be
 | --- | --- | --- |
 | **00** | **Foundation** | Next.js/TS/Tailwind setup, modular architecture, AI gateway interfaces, en/ru i18n, Devanagari/IAST support, Supabase schema + RLS design, lint/typecheck/tests/CI, docs. |
 | **00.1** | **Audit remediation** | RLS role protection, review-integrity triggers, transliteration diagnostics, CSP, reference dataset, provenance model. *(this stage)* |
-| 01 | Devanagari module | Curated alphabet data (vowels, consonants, mātrās, marks), letter pages, recognition and reading drills, script toggle everywhere, first reviewed lessons. |
+| **01** | **Devanagari Academy** | Alphabet dataset, explorer, symbol pages, writing studio, exercises, flashcards, local progress, en/ru, Sacred Futurism UI. *(this stage — development preview; content unreviewed)* |
 | 02 | Auth & persistence | Supabase project (owner-approved), auth, real `DataBackend` adapter, profiles, applied migrations, progress saving. **Mandatory:** nonce-based strict CSP on authenticated routes (SECURITY.md) and DB security tests re-run on real Supabase. |
 | 03 | Curriculum engine | Lesson block format, exercise types, spaced review scheduling, placement check. |
 | 04 | AI tutor (gated) | Real provider adapters (Ollama first, cloud only with authorization), prompt templates, cost limits, review queue for AI output. |

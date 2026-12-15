@@ -18,6 +18,7 @@ Next.js 16 (App Router, Cache Components)
           ├─ modules/content      material provenance model & source registry
           ├─ modules/sanskrit     transliteration (with diagnostics) & reference dataset
           ├─ modules/security     CSP policies
+          ├─ modules/devanagari   alphabet dataset, lessons, exercises, progress, drawing model (Stage 01)
           ├─ modules/i18n         locales, dictionaries, negotiation
           └─ modules/health       health report
 ```

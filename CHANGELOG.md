@@ -2,7 +2,28 @@
 
 All notable changes to this project are documented here. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [Unreleased] — Stage 00.1: final conditions
+## [Unreleased] — Stage 01: Devanagari Academy
+
+### Added
+- Devanagari dataset: 88 symbols (14 vowels, 33 consonants by traditional group, 13 vowel signs, 6 special signs, 10 digits, 12 conjuncts) with stable ids, Unicode, IAST, articulation data, en/ru texts and provenance.
+- Alphabet explorer with the 5×5 varga table, and 88 symbol pages (syllable tables, components, words from the reference list).
+- 13-lesson path with deterministic 10-question quizzes (pass at 80 %), free practice with 6 exercise types, flashcards (Leitner boxes).
+- Writing studio: touch, mouse and stylus; undo, redo, clear, replay; illustrative tracing guide; keyboard shortcuts.
+- Local, versioned progress (learned signs, lessons, quiz results, mistakes, flashcards, writing practice) with migration, validation and reset.
+- Global Devanagari/IAST switch; English and Russian UI.
+- Content-status labels and page; development-preview banner.
+- "Sacred Futurism" design: night navy, antique gold, ivory, yantra geometry; bottom navigation on phones.
+- Self-hosted fonts: Noto Sans Devanagari, plus Noto Sans for IAST and Cyrillic (D-16).
+- Tests: unit and component (Vitest), E2E desktop and mobile (Playwright `mobile` project), font-coverage and contrast checks in CI.
+- Screenshots: `docs/screenshots/stage-01/` (44 images). Docs: DEVANAGARI_ACADEMY.md, FONTS.md.
+
+### Fixed
+- zod JIT probe violated the enforced CSP in the browser (`jitless` mode).
+
+### Not done in this environment
+- Tag `v0.1.0-foundation` could not be pushed (proxy 403); see OPEN_ISSUES B-1.
+
+## Stage 00.1: final conditions
 
 ### Security
 - Migration `20261215000300_review_attribution.sql`. Only a human reviewer in their own session can verify, reject or publish; the server and AI pipelines never can (negative tests for impersonation via reviewer id, on-behalf and forged JWT subject).

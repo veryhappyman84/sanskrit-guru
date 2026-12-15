@@ -57,6 +57,10 @@ The experimental SRI (hash) mode covers script files, not the inline RSC payload
 
 What `'unsafe-inline'` still leaves open: an XSS that injects an inline `<script>` would execute. Mitigations in place: React escapes output by default, no `dangerouslySetInnerHTML` is used, and no user-generated HTML exists yet.
 
+### zod and the CSP (Stage 01 finding)
+
+zod 4 tests whether `new Function()` is allowed in order to enable a faster validator. In the browser that test is a script `eval`, which the enforced CSP blocks. Stage 01 put zod into the client bundle (progress validation), and the CSP E2E test caught the enforced violation. zod now runs in `jitless` mode (`src/modules/config/zod.ts`), and the violation count is back to 0.
+
 ### Mandatory milestone
 
 - **Stage 02 (authentication). Mandatory before any user data is handled:** authenticated routes are dynamically rendered and must use the nonce-based strict policy (`script-src 'self' 'nonce-…' 'strict-dynamic'`, `style-src 'self' 'nonce-…'`), with `connect-src` extended to the Supabase URL. Acceptance requires E2E tests with 0 violations under enforcement.

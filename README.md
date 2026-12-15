@@ -2,7 +2,7 @@
 
 An AI-assisted academy for learning Sanskrit: from the first letters of Devanagari to reading classical texts. It is planned to offer personalized lessons, interactive Devanagari practice, voice interaction, gamification, progress tracking and a library of classical texts.
 
-> **Status: Stage 00 + 00.1 (foundation and audit remediation).** This build has the architecture, tooling, a minimal app shell and a health endpoint. Learning features arrive in later stages (see [docs/ROADMAP.md](docs/ROADMAP.md)).
+> **Status: Stage 01 (Devanagari Academy, development preview)** on top of the Stage 00/00.1 foundation (tag `v0.1.0-foundation`). This build has the architecture, tooling, a minimal app shell and a health endpoint. Learning features arrive in later stages (see [docs/ROADMAP.md](docs/ROADMAP.md)).
 
 ## Tech stack
 
@@ -41,12 +41,16 @@ The app runs **without any API keys**: the AI gateway defaults to an offline moc
 | `npm run test:e2e` | Playwright smoke tests against the production build (run `npm run build` first) |
 | `npm run db:verify` | Applies SQL migrations to a throwaway PostgreSQL DB and runs the database security tests (needs `DATABASE_URL`) |
 | `npm run check` | lint + typecheck + unit tests + build |
+| `npm run check:fonts` | Glyph coverage of the self-hosted fonts (needs `pip install fonttools brotli`) |
+| `npm run check:contrast` | WCAG contrast of the colour palette |
+| `npm run screenshots` | Desktop and mobile screenshots of the main screens (server must be running) |
 
 `npm run test:e2e` needs Playwright's Chromium (`npx playwright install chromium`). In a sandbox without browser downloads, point `PLAYWRIGHT_CHROMIUM_EXECUTABLE` at an existing Chromium binary.
 
 ## Endpoints
 
-- `/{en|ru}` is the localized app shell. `/` redirects based on `Accept-Language`.
+- `/{en|ru}`: home and lesson path. `/` redirects based on `Accept-Language`.
+- `/{locale}/alphabet`, `/alphabet/{id}`, `/lessons`, `/lessons/{id}`, `/practice`, `/flashcards`, `/write`, `/write/{id}`, `/progress`, `/content`: the Devanagari Academy (see docs/DEVANAGARI_ACADEMY.md).
 - `GET /api/health` returns liveness/readiness JSON (no secrets, no external calls). It returns 200 when healthy and 503 when degraded.
 
 ## Repository layout
@@ -80,6 +84,9 @@ docs/                   Product, architecture, curriculum, data, AI, security do
 - [Roadmap](docs/ROADMAP.md)
 - [Curriculum](docs/CURRICULUM.md)
 - [Data model](docs/DATA_MODEL.md)
+- [Devanagari Academy](docs/DEVANAGARI_ACADEMY.md)
+- [Fonts and licenses](docs/FONTS.md)
+- [Screenshots (Stage 01)](docs/screenshots/stage-01/README.md)
 - [Transliteration](docs/TRANSLITERATION.md)
 - [Linguistic validation](docs/LINGUISTIC_VALIDATION.md)
 - [AI gateway](docs/AI_GATEWAY.md)

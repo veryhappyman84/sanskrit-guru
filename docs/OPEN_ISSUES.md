@@ -1,7 +1,56 @@
 # Open Issues
 
 Deviations from the stage specifications, assumptions, limitations and unresolved questions.
-Last updated: Stage 00.1 final conditions (before merge of PR #1).
+Last updated: Stage 01 (Devanagari Academy).
+
+## Stage 01 — Devanagari Academy
+
+### Blockers and items needing the owner
+
+| ID | Item | Detail |
+| --- | --- | --- |
+| B-1 | **Tag `v0.1.0-foundation` not on GitHub** | The tag exists locally on the merge commit `bf34e19`, but this environment's proxy refuses both `git push` of tags and tag creation through the GitHub API (HTTP 403). To create it: `git fetch origin && git tag -a v0.1.0-foundation bf34e1987db208465ecc713981d026912799608f -m "Stage 00 + 00.1 foundation" && git push origin v0.1.0-foundation`, or use GitHub → Releases → "Draft a new release" with target `bf34e19`. |
+| B-2 | **SEC-021 to SEC-024** | The owner asked to keep these mandatory Stage 02 security tasks. Their text was not included in the instructions, so the mapping below is an **assumption** based on the Stage 02 obligations already in the docs. Please confirm or replace it. |
+
+### Mandatory Stage 02 security tasks (assumed mapping, see B-2)
+
+| ID (assumed) | Task | Source |
+| --- | --- | --- |
+| SEC-021 | Nonce-based strict CSP on all authenticated routes before real user data, with E2E proof of 0 enforced violations | SECURITY.md, decision F-5 |
+| SEC-022 | Re-run all database security tests (97 checks) against the real Supabase project and resolve differences (`auth.uid()`, role detection paths) | DATA_MODEL.md limitations 1–3 |
+| SEC-023 | Server-side RPC or direct-connection path that sets `app.change_reason` / `app.on_behalf_of` in the same transaction as each server write | DATA_MODEL.md limitation 4, L-12 |
+| SEC-024 | Restrict and audit database owner / dashboard access (trigger bypass), and an audited server-only workflow for granting the reviewer role | DATA_MODEL.md limitations 5–6 |
+
+### Deviations
+
+| ID | Item | Detail |
+| --- | --- | --- |
+| D-16 | **Second font: Noto Sans** | Noto Sans Devanagari lacks the IAST dot letters (ṛ ṃ ḥ ṭ ṅ …) and Cyrillic. Noto Sans (same project, OFL 1.1, self-hosted) is loaded **only** for Latin, IAST and Cyrillic; Devanagari still comes only from Noto Sans Devanagari. Evidence: FONTS.md. Needs owner approval; removable. |
+| D-17 | Stable ids | Symbol ids (`c-ka`, `v-aa`, …) and lesson ids are permanent because local progress refers to them. |
+| D-18 | Quiz prompts always in Devanagari | The script switch does not affect quiz prompts, because the quizzes test reading Devanagari. |
+| D-19 | Mobile tests use a Chromium phone profile (Pixel 7) | WebKit and Safari are not installed in CI. iOS Safari rendering is not tested. |
+| D-20 | Free-practice seed | Lesson quizzes are deterministic per lesson and attempt. Free-practice quizzes use a time-based key, so each session differs, but each generated quiz is still deterministic. |
+
+### Findings fixed during Stage 01
+
+| ID | Finding | Fix |
+| --- | --- | --- |
+| F01-1 | **CSP violation from zod.** zod 4 probes `new Function()` to enable its JIT. Once zod reached the client bundle (progress validation), the enforced CSP blocked it, which E2E reported as an enforced `script-src` violation (`eval`). | `z.config({ jitless: true })` in `src/modules/config/zod.ts`, imported before any schema. E2E now reports 0 enforced violations on all tested pages. |
+| F01-2 | Writing studio crashed on the first stroke: pointer coordinates were read inside a deferred React state updater after `e.currentTarget` had been cleared. | Read coordinates before updating state. Covered by component and E2E tests. |
+| F01-3 | Ctrl+Z after Redo did nothing: Redo became disabled and lost focus, so the key never reached the studio. | Shortcuts are handled on the window while the studio is open, except inside form controls. |
+| F01-4 | On phones, Flashcards was not reachable (5-item bottom bar). | Link from the Practice page. |
+
+### Limitations
+
+| ID | Limitation |
+| --- | --- |
+| L-13 | **All Academy explanations are AI-generated and unreviewed.** The UI says so on every page. No pronunciation is verified, and there is no audio. |
+| L-14 | Tracing guides are the font's own glyphs, labelled as illustrative. There is no authoritative stroke order and no handwriting assessment. |
+| L-15 | Progress lives in one browser. Clearing site data deletes it. There is no export or import yet. |
+| L-16 | The candrabindu IAST mark (U+0310) is not in either font and falls back to a system font. |
+| L-17 | The classification of ह (h) as glottal, "traditionally counted as kaṇṭhya", and similar descriptions need review by the linguist. |
+| L-18 | Screenshots and E2E run in Chromium only. Real iOS/Android devices were not tested. |
+| L-19 | In E2E, a tap that follows a synthetic touch gesture within milliseconds is not turned into a click by Chrome. The mobile test therefore checks real touch drawing and control taps separately. This is a test-tooling limitation, not observed with human input. |
 
 ## Owner decisions recorded (Stage 00.1)
 
