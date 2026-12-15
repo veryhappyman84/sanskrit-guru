@@ -73,6 +73,31 @@ jobs:
           path: playwright-report
           retention-days: 7
 
+  e2e-webkit:
+    name: E2E WebKit (iPhone profile)
+    needs: quality
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with:
+          name: next-build
+          path: .next
+      - run: npx playwright install --with-deps webkit
+      - run: npm run test:e2e:webkit
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report-webkit
+          path: playwright-report
+          retention-days: 7
+
   db-migrations:
     name: SQL migrations + RLS checks (PostgreSQL 16)
     runs-on: ubuntu-latest

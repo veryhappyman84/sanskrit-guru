@@ -10,12 +10,13 @@
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:e2e": "playwright test",
+    "test:e2e": "playwright test --project=chromium --project=mobile",
     "check": "npm run lint && npm run typecheck && npm run test && npm run build",
     "db:verify": "scripts/verify-migrations.sh",
     "check:fonts": "python3 scripts/check-font-coverage.py",
     "check:contrast": "node scripts/check-contrast.mjs",
-    "screenshots": "node scripts/screenshots.mjs"
+    "screenshots": "node scripts/screenshots.mjs",
+    "test:e2e:webkit": "playwright test --project=webkit"
   },
   "dependencies": {
     "@fontsource/noto-sans": "5.3.1",
