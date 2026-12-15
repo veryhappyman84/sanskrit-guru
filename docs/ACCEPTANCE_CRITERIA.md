@@ -28,6 +28,16 @@ Only observed results are recorded. CI evidence is added to the PR and the stage
 | A-005 | Reference dataset with documented sources. Developer, AI-generated and human-reviewed entries separated. Nothing marked verified. | `dataset.test.ts` (8), `entries.json`, LINGUISTIC_VALIDATION.md |
 | A-006 | Provenance model covers source, author, edition, license, review status and revision history, in TS and SQL. | `provenance.test.ts` (16), `rls_test.sql` A006-01…05, DATA_MODEL.md |
 
+## Stage 00.1 final conditions (before merging PR #1)
+
+| Condition | Evidence |
+| --- | --- |
+| `order_index`-only change keeps verification, reviewer, review time, revision and publication; logged separately; `course_id` and mixed changes reset | `rls_test.sql` ORD-01…10 |
+| Server cannot verify, reject or publish, including on behalf of a reviewer, with a passed reviewer id, or with a forged JWT subject | `rls_test.sql` A002-05…16 |
+| Server edits attributed (user / system), reason required, revision bump, reset; `last_edited_by` NULL without a trusted user; previous editors kept; no self-review bypass | `rls_test.sql` SRV-01…12 |
+| Linguistic validation and Supabase integration limitations documented | LINGUISTIC_VALIDATION.md, DATA_MODEL.md |
+| All checks re-run; final SHA and CI reported | stage report |
+
 ## Out of scope
 
 Real AI calls, a cloud Supabase project, authentication, lessons, voice, gamification and the library.

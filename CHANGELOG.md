@@ -2,7 +2,19 @@
 
 All notable changes to this project are documented here. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [Unreleased] — Stage 00.1: Audit remediation
+## [Unreleased] — Stage 00.1: final conditions
+
+### Security
+- Migration `20261215000300_review_attribution.sql`. Only a human reviewer in their own session can verify, reject or publish; the server and AI pipelines never can (negative tests for impersonation via reviewer id, on-behalf and forged JWT subject).
+- Server-side edits are attributed (`server_on_behalf` / `system`) and require a reason. `last_edited_by` is NULL without a trusted user. Independence is checked against the full edit history (`content_editors()`), closing the "system edit clears last editor" bypass.
+- `invoker_role()`: caller detection that stays correct inside `SECURITY DEFINER` functions.
+
+### Changed
+- Changing only `order_index` no longer resets verification. It is logged as an `order` change and visible in `curriculum_order_history`.
+- `content_revisions` gained `change_kind`, `initiator_type`, `changed_fields`, `reason` and `details`.
+- Database security tests: 66 → 97 checks.
+
+## Stage 00.1: Audit remediation
 
 ### Security
 - **A-001:** Removed the self-referencing `profiles` update policy. Role lookups go through `SECURITY DEFINER` helpers. Clients can no longer set or change `role` (column-level privileges + `guard_profile` trigger as defence in depth). Role changes are server-only.

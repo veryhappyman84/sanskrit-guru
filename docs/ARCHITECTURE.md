@@ -61,7 +61,7 @@ Next.js 16 (App Router, Cache Components)
 | Domain modules | Vitest (node) | `src/modules/**/*.test.ts` |
 | Client components | Vitest + Testing Library (jsdom) | `src/components/*.test.tsx` |
 | App smoke | Playwright against `next start` | `e2e/` |
-| SQL schema, RLS, triggers | psql against PostgreSQL 16 (66 checks) | `supabase/tests/`, `scripts/verify-migrations.sh` |
+| SQL schema, RLS, triggers | psql against PostgreSQL 16 (97 checks) | `supabase/tests/`, `scripts/verify-migrations.sh` |
 | CSP | Vitest (policy) + Playwright (enforcement, violations) | `src/modules/security/`, `e2e/csp.spec.ts` |
 
 The Next.js docs note that async Server Components are not supported by Vitest, so pages are covered by E2E tests.

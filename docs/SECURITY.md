@@ -64,7 +64,11 @@ What `'unsafe-inline'` still leaves open: an XSS that injects an inline `<script
 
 ## Database (A-001, A-002)
 
-See DATA_MODEL.md: deny-by-default privileges, RLS, column-level grants, review-integrity triggers and 66 automated checks.
+See DATA_MODEL.md: deny-by-default privileges, RLS, column-level grants, review-integrity triggers and 97 automated checks.
+
+- **Only a human reviewer in their own session can verify, reject or publish** (owner decision 1). The server, AI pipelines and migrations cannot. That includes acting "on behalf of" a reviewer, passing a reviewer id, and running as `service_role` with a forged JWT subject. All of these are covered by negative tests.
+- **Server writes are attributed** (on behalf of a user, or as system) and must state a reason. Independence is checked against the full edit history, so clearing `last_edited_by` through a system edit cannot be used to self-review (test SRV-07).
+- **Trust boundary:** these controls bind the API roles (`anon`, `authenticated`, `service_role`). Anyone with database-owner or superuser access (direct SQL, Supabase dashboard) can disable triggers. That access must be restricted and audited (Stage 02/10).
 
 - `role_of(uuid)` is callable by clients (triggers and policies need it). It reveals only the coarse role (learner, reviewer or admin) of a given user id. This is accepted for now and should be revisited if roles become sensitive.
 
