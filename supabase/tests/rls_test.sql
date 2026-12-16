@@ -505,8 +505,9 @@ reset role;
 select t.ok(
   (select count(*) from information_schema.routine_privileges
     where routine_schema = 'public' and grantee in ('anon', 'authenticated', 'PUBLIC') and privilege_type = 'EXECUTE'
-      and routine_name <> 'current_app_role') = 0,
-  'SEC021-09 no function except current_app_role() is executable by clients');
+      and not (routine_name = 'current_app_role'
+               or (routine_name = 'record_learning_event' and grantee = 'authenticated'))) = 0,
+  'SEC021-09 clients can execute only current_app_role() (and authenticated: record_learning_event, A01-009)');
 select t.ok((select prosecdef from pg_proc where proname = 'review_guard') and (select prosecdef from pg_proc where proname = 'guard_profile'),
   'SEC021-10 trigger logic runs as SECURITY DEFINER');
 -- The review workflow (A002, SRV, ORD above) ran after these privilege changes, proving triggers still work.
