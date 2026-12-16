@@ -109,6 +109,25 @@ export default async function SymbolPage({ params }: PageProps<"/[locale]/alphab
             <p className="mt-2 max-w-prose text-parchment">{s.pronunciation[locale]}</p>
           </section>
 
+          {s.id === "s-om" && (
+            <section aria-labelledby="h-om" className="rounded-md border border-line p-4" data-testid="om-note">
+              <h2 id="h-om" className="text-sm font-semibold text-gold">{dict.symbol.omNote.title}</h2>
+              <dl className="mt-2 max-w-prose space-y-2">
+                <div>
+                  <dt className="inline font-deva text-xl" lang="sa-Deva">ॐ</dt> <dd className="inline">— {dict.symbol.omNote.sign}</dd>
+                </div>
+                <div>
+                  <dt className="inline font-deva text-xl" lang="sa-Deva">ओं</dt> <dd className="inline">— {dict.symbol.omNote.letters}</dd>
+                </div>
+                <div>
+                  <dt className="inline font-iast" lang="sa-Latn">oṃ</dt> <dd className="inline">— {dict.symbol.omNote.iast}</dd>
+                </div>
+              </dl>
+              <p className="mt-2 max-w-prose text-parchment">{dict.symbol.omNote.quiz}</p>
+              <p className="mt-2 text-xs text-err" data-testid="om-note-unreviewed">{dict.symbol.omNote.unreviewed}</p>
+            </section>
+          )}
+
           {s.category === "conjunct" && (
             <section aria-labelledby="h-comp">
               <h2 id="h-comp" className="text-sm font-semibold text-gold">{dict.symbol.components}</h2>

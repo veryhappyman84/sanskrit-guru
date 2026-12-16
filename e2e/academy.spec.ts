@@ -260,7 +260,8 @@ test.describe("progress backup (A01-004)", () => {
     expect(download.suggestedFilename()).toMatch(/^sanskrit-guru-progress-\d{4}-\d{2}-\d{2}\.json$/);
     const exported = JSON.parse(await (await import("node:fs/promises")).readFile((await download.path())!, "utf8"));
     expect(exported.format).toBe("sanskrit-guru-progress");
-    expect(exported.formatVersion).toBe(1);
+    expect(exported.formatVersion).toBe(2);
+    expect(exported.progress.version).toBe(2);
     expect(exported.progress.learnedSymbols).toEqual(["v-a"]);
 
     // A malformed file is rejected and nothing changes.
@@ -284,4 +285,15 @@ test.describe("progress backup (A01-004)", () => {
     await expect(page.getByTestId("stat-learned")).toHaveText(/^3\s*\//);
     expect(external).toEqual([]);
   });
+});
+
+test("ॐ page explains ॐ, ओं and oṃ and marks the note as unreviewed", async ({ page }) => {
+  for (const [locale, text] of [["en", "not been checked by a human linguist"], ["ru", "не проверена лингвистом"]] as const) {
+    await page.goto(`/${locale}/alphabet/s-om`);
+    const note = page.getByTestId("om-note").filter({ visible: true });
+    await expect(note).toBeVisible();
+    await expect(note).toContainText("ओं");
+    await expect(note).toContainText("oṃ");
+    await expect(note.getByTestId("om-note-unreviewed")).toContainText(text);
+  }
 });
