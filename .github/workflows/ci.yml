@@ -39,6 +39,10 @@ jobs:
         run: |
           python3 -m pip install --quiet fonttools brotli
           npm run check:fonts
+      - name: Cloud check scripts (offline self-test, syntax)
+        run: |
+          node scripts/cloud/check-api.mjs --self-test
+          bash -n scripts/cloud/db.sh
       - run: npm test
       - run: npm run build
       - uses: actions/upload-artifact@v4
