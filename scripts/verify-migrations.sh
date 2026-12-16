@@ -38,6 +38,10 @@ if ! psql "$T1" -v ON_ERROR_STOP=1 -f "$ROOT/supabase/tests/rls_test.sql" >"$LOG
   grep -E "PASS|FAIL|ERROR" "$LOG" | sed 's/^.*NOTICE: *//'; echo "DATABASE CHECKS FAILED" >&2; exit 1
 fi
 report "$LOG" "fresh install"
+if ! diff <(sort "$ROOT/supabase/tests/rls_test.expected") <(grep -oE 'NOTICE: +PASS [A-Z0-9]+-[0-9A-Za-z]+' "$LOG" | awk '{print $NF}' | sort) >/dev/null; then
+  echo "FAIL the checks that ran differ from supabase/tests/rls_test.expected (update the manifest when tests are added)" >&2; exit 1
+fi
+echo "PASS ran exactly the $(wc -l <"$ROOT/supabase/tests/rls_test.expected") checks listed in rls_test.expected"
 
 echo "== upgrade from the Stage 00.1 schema (SEC-022)"
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -q -c "create database ${DB2};"

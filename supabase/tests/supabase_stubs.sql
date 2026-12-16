@@ -7,7 +7,7 @@ do $$ begin
 end $$;
 
 create schema if not exists auth;
-create table if not exists auth.users (id uuid primary key);
+create table if not exists auth.users (id uuid primary key, email text);
 
 -- Supabase reads the user id from the request JWT; tests set it with set_config().
 create or replace function auth.uid() returns uuid language sql stable as $$

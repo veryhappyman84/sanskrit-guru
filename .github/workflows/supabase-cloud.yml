@@ -24,6 +24,7 @@ on:
           - migrations-status
           - migrations-verify # pending migrations + DB security tests in a rolled-back transaction
           - migrations-apply  # verify, then apply pending migrations (needs confirm)
+          - rls-http          # real Auth + PostgREST RLS tests with 2 synthetic accounts (deleted afterwards)
       confirm:
         description: "For migrations-apply only: type apply-pending-migrations"
         type: string
@@ -76,6 +77,9 @@ jobs:
         env:
           SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
           SUPABASE_PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
+          SUPABASE_DB_CA_CERT: ${{ secrets.SUPABASE_DB_CA_CERT }}
+          SG_TEST_CONNINFO: ""
+          SG_LOCAL_TEST: ""
         run: bash scripts/cloud/db.sh check
 
       - name: Migrations
@@ -83,6 +87,9 @@ jobs:
         env:
           SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
           SUPABASE_PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
+          SUPABASE_DB_CA_CERT: ${{ secrets.SUPABASE_DB_CA_CERT }}
+          SG_TEST_CONNINFO: ""
+          SG_LOCAL_TEST: ""
           TASK: ${{ inputs.task }}
           CONFIRM: ${{ inputs.confirm }}
         run: |
@@ -92,3 +99,12 @@ jobs:
             migrations-apply)  bash scripts/cloud/db.sh apply ;;
             *) echo "unknown task" >&2; exit 2 ;;
           esac
+
+      - name: HTTP RLS tests (real Auth + PostgREST, synthetic accounts)
+        if: inputs.task == 'rls-http'
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: node scripts/cloud/rls-http.mjs
