@@ -39,6 +39,12 @@ jobs:
         run: |
           python3 -m pip install --quiet fonttools brotli
           npm run check:fonts
+      - name: Cloud check scripts (offline self-tests, syntax)
+        run: |
+          node scripts/cloud/check-api.mjs --self-test
+          python3 -I scripts/cloud/cloudlib.py self-test
+          node --check scripts/cloud/rls-http.mjs
+          bash -n scripts/cloud/db.sh scripts/cloud/test-local.sh scripts/check-migrations.sh
       - run: npm test
       - run: npm run build
       - uses: actions/upload-artifact@v4
@@ -113,7 +119,18 @@ jobs:
           --health-interval 5s --health-timeout 5s --health-retries 10
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Migration integrity (CHECKSUMS, append-only vs main, transaction-safe SQL)
+        run: |
+          git fetch --no-tags --depth=1 origin +refs/heads/main:refs/remotes/origin/main
+          scripts/check-migrations.sh
       - run: scripts/verify-migrations.sh
+        env:
+          DATABASE_URL: postgres://postgres:postgres@localhost:5432/postgres
+      - name: Cloud workflow scripts against a local database (no cloud access)
+        run: scripts/cloud/test-local.sh
         env:
           DATABASE_URL: postgres://postgres:postgres@localhost:5432/postgres
 

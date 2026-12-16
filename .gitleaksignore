@@ -1,0 +1,7 @@
+# Reviewed false positives only. Each line is one exact finding (commit:file:rule:line);
+# it never hides other findings in the same file or later commits.
+#
+# Fake key literal "sb_publishable_SELFTEST…" used by the offline self-test of
+# scripts/cloud/check-api.mjs in commit b2116c9. Not a real key. Replaced by a random
+# runtime value in the next commit; the old commit cannot be rewritten (no force push).
+b2116c92a0ec1571f82a00f032ffd77f50167cb1:scripts/cloud/check-api.mjs:generic-api-key:462
