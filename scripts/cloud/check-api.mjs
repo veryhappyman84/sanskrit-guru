@@ -13,6 +13,7 @@
  *
  * Offline self-test (mock servers on 127.0.0.1): node scripts/cloud/check-api.mjs --self-test
  */
+import crypto from "node:crypto";
 import http from "node:http";
 import fs from "node:fs";
 
@@ -459,8 +460,9 @@ async function selfTest() {
   );
 
   // Mock servers: B records anything forwarded to it; A misbehaves in every way.
-  const SECRET_ANON = "sb_publishable_SELFTESTanonKEY1234567890";
-  const SECRET_SVC = "sb_secret_SELFTESTserviceKEY1234567890";
+  // Random per run, so no key-like literal is committed (the secret scanner stays strict).
+  const SECRET_ANON = `sb_publishable_${crypto.randomBytes(16).toString("hex")}`;
+  const SECRET_SVC = `sb_secret_${crypto.randomBytes(16).toString("hex")}`;
   let forwarded = 0;
   const B = await listen((req, res) => {
     forwarded++;
