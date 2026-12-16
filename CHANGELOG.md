@@ -2,7 +2,19 @@
 
 All notable changes to this project are documented here. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [Unreleased] — Stage 01.1: audit remediation
+## [Unreleased] — Stage 02: authentication and persistence (in progress)
+
+### Added
+- Progress version 2 with durable lesson-completion evidence; version-1 documents and export files are upgraded (A01-007).
+- One timestamp policy (`checkTimestamp`, 5-minute clock skew) for load, import, replace and the server (A01-008).
+- Migration `20261216000000_learning_events.sql`: idempotent learning events, read-only projections with RLS, progress epoch for resets, `record_learning_event()` as the only write path (A01-009).
+- Explanation of ॐ, ओं and oṃ on the ॐ page, marked as linguistically unreviewed.
+- `docs/BRANCH_PROTECTION.md` (owner steps; settings could not be changed from this environment).
+
+### Fixed
+- A repeated lesson quiz after a reload could be ignored as a duplicate (quiz ids are now random per attempt).
+
+## Stage 01.1: audit remediation (merged in PR #2)
 
 ### Security
 - SEC-021: migration `20261215000400_sec021_sec022.sql` revokes client EXECUTE on internal functions (`content_editors`, `role_of`, `is_privileged`, `current_actor`, trigger functions…); guard triggers run as SECURITY DEFINER; only `current_app_role()` stays client-callable.

@@ -49,7 +49,7 @@ describe("versioned parsing (D01.6)", () => {
     expect(parseProgress(null)).toEqual({ progress: emptyProgress(), status: "empty" });
   });
 
-  it("round-trips a valid v1 document", () => {
+  it("round-trips a valid v2 document", () => {
     const p = applyProgress(emptyProgress(), { type: "set_learned", symbolId: "v-a", learned: true }, NOW);
     const back = parseProgress(serializeProgress(p));
     expect(back.status).toBe("ok");
@@ -59,7 +59,7 @@ describe("versioned parsing (D01.6)", () => {
   it("migrates the unversioned legacy shape", () => {
     const r = parseProgress(JSON.stringify({ learned: ["v-a", "c-ka", "gone"] }));
     expect(r.status).toBe("migrated");
-    expect(r.progress.version).toBe(1);
+    expect(r.progress.version).toBe(2);
     expect(r.progress.learnedSymbols).toEqual(["v-a", "c-ka"]);
   });
 
@@ -71,7 +71,13 @@ describe("versioned parsing (D01.6)", () => {
   );
 
   it("drops unknown symbol and lesson ids", () => {
-    const doc = { ...emptyProgress(), learnedSymbols: ["v-a", "zz"], completedLessons: ["l01-simple-vowels", "x"], mistakes: { "c-ka": 2, bad: 1 } };
+    const doc = {
+      ...emptyProgress(),
+      learnedSymbols: ["v-a", "zz"],
+      completedLessons: ["l01-simple-vowels", "x"],
+      lessonEvidence: { "l01-simple-vowels": { source: "migrated_v1" }, x: { source: "migrated_v1" } },
+      mistakes: { "c-ka": 2, bad: 1 },
+    };
     const r = parseProgress(JSON.stringify(doc));
     expect(r.progress.learnedSymbols).toEqual(["v-a"]);
     expect(r.progress.completedLessons).toEqual(["l01-simple-vowels"]);

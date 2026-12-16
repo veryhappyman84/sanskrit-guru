@@ -3,6 +3,21 @@
 Deviations from the stage specifications, assumptions, limitations and unresolved questions.
 Last updated: Stage 01.1 (audit remediation).
 
+## Stage 02 — pre-sync audit findings (A01-007…A01-009)
+
+| ID | Finding | Resolution | Evidence |
+| --- | --- | --- | --- |
+| A01-007 | The 100-result cap on quiz history conflicted with the rule "every completed lesson must be backed by a passing result": a learner with more than 100 quizzes could export a file that import then rejected. Separately, the quiz id was `<key>#<attempt>`, which repeats after a reload, so a later attempt could be ignored as a duplicate. | Progress version 2 stores durable completion evidence per lesson (`lessonEvidence`: first passing attempt, or `migrated_v1` when a version-1 document had already lost it), independent of the capped history. Version-1 documents and Stage 01.1 export files (formatVersion 1) are upgraded on load and import. Each quiz attempt gets a random event id (UUID), so replays of one attempt are ignored but every new attempt counts. | `progress.v2.test.ts` (11 tests, incl. 120-quiz scenario, 40-seed export→import property test, v1 migration); mutation check: the tests fail on the Stage 01.1 code |
+| A01-008 | Timestamps were checked for the future on import only; local load accepted any valid ISO date. | One policy, `checkTimestamp()`: ISO 8601 with offset, not before 2026-01-01, not later than now + **5 minutes** (permitted clock skew). Applied on load (entries dropped, `repaired`), import (`future_timestamp` / `invalid_progress`), replace, and on the server in `record_learning_event` (same bounds). | `progress.v2.test.ts` (boundary at exactly +5 min, +5 min 1 s, before 2026, missing offset); LEV-19…21 |
+| A01-009 | No durable server-side idempotency for learning events. | Migration `20261216000000_learning_events.sql`: events are stored under (user, client event id); `record_learning_event()` is the only write path; a replay returns `duplicate` and changes nothing; reuse of an id with different content is rejected; per-user row lock; progress epoch so stale devices cannot restore a reset. Tested on local PostgreSQL 16 (not yet on Supabase). | LEV-01…32 (39 checks) + LEV-C1 (20 concurrent replays → 1 applied) |
+
+### Stage 02 blockers needing the owner
+
+| ID | Item | Detail |
+| --- | --- | --- |
+| B02-1 | **Supabase development project** | Needs the owner's Supabase account. This session has no Supabase credentials, and its network proxy does not allow Supabase hosts. See the Stage 02 report for the exact steps. D02.1–D02.10 that need real Supabase are not started. |
+| B02-2 | **Branch protection** | Repository settings cannot be changed from this environment (HTTP 403). Owner steps: [BRANCH_PROTECTION.md](BRANCH_PROTECTION.md). |
+
 ## Stage 01.1 — audit remediation
 
 | ID | Finding | Resolution | Evidence |

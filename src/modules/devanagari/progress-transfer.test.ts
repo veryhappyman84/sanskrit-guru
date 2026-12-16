@@ -17,7 +17,7 @@ function sample(): Progress {
 }
 
 const envelope = (progress: unknown, over: Record<string, unknown> = {}) =>
-  JSON.stringify({ format: EXPORT_FORMAT, formatVersion: 1, exportedAt: NOW.toISOString(), progress, ...over });
+  JSON.stringify({ format: EXPORT_FORMAT, formatVersion: 2, exportedAt: NOW.toISOString(), progress, ...over });
 
 describe("export (A01-004)", () => {
   it("round-trips exactly", () => {
@@ -35,7 +35,8 @@ describe("export (A01-004)", () => {
     const doc = JSON.parse(exportProgress(sample(), NOW));
     expect(Object.keys(doc)).toEqual(["format", "formatVersion", "exportedAt", "progress"]);
     expect(doc.format).toBe("sanskrit-guru-progress");
-    expect(doc.formatVersion).toBe(1);
+    expect(doc.formatVersion).toBe(2);
+    expect(doc.progress.version).toBe(2);
     expect(exportFileName(NOW)).toBe("sanskrit-guru-progress-2026-12-15.json");
   });
 });
@@ -52,7 +53,8 @@ describe("import rejects malformed or incompatible files", () => {
   it("plain progress without the envelope", () => expect(err(JSON.stringify(sample()))).toBe("wrong_format"));
   it("wrong format name", () => expect(err(envelope(sample(), { format: "other-app" }))).toBe("wrong_format"));
   it("unknown envelope fields", () => expect(err(envelope(sample(), { extra: 1 }))).toBe("wrong_format"));
-  it("unsupported format version", () => expect(err(envelope(sample(), { formatVersion: 2 }))).toBe("unsupported_version"));
+  it("unsupported format version", () => expect(err(envelope(sample(), { formatVersion: 3 }))).toBe("unsupported_version"));
+  it("format version 1 with a version-2 payload", () => expect(err(envelope(sample(), { formatVersion: 1 }))).toBe("unsupported_version"));
   it("unsupported progress version", () => expect(err(envelope({ ...sample(), version: 7 }))).toBe("unsupported_version"));
   it("unknown fields inside progress", () => expect(err(envelope({ ...sample(), xp: 9999 }))).toBe("invalid_progress"));
   it("unknown symbol ids", () => expect(err(envelope({ ...sample(), learnedSymbols: ["v-a", "zz"] }))).toBe("invalid_progress"));
@@ -69,7 +71,7 @@ describe("import rejects malformed or incompatible files", () => {
     const p = sample();
     expect(err(envelope({ ...p, quizResults: [p.quizResults[0], p.quizResults[0]] }))).toBe("invalid_progress");
   });
-  it("completed lesson without a passing result", () => {
+  it("completed lesson without completion evidence", () => {
     expect(err(envelope({ ...emptyProgress(), completedLessons: ["l05-retroflexes"] }))).toBe("invalid_progress");
   });
   it("flashcard box out of range", () => {

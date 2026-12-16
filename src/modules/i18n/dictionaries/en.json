@@ -83,7 +83,15 @@
     "next": "Next",
     "back": "All letters",
     "vowelSignOf": "Vowel sign",
-    "vowelOf": "Vowel"
+    "vowelOf": "Vowel",
+    "omNote": {
+      "title": "One syllable, two spellings",
+      "sign": "a single sign (Unicode U+0950).",
+      "letters": "the same syllable spelled with letters: the vowel ओ (o) and the anusvāra (ṃ).",
+      "iast": "the IAST spelling of both. IAST has no separate letter for the single sign, so oṃ does not show which of the two was written. Converted back to Devanagari, this app writes ओं.",
+      "quiz": "That is why quizzes never ask you to choose the Devanagari for oṃ: both answers would be right.",
+      "unreviewed": "This note is AI-drafted and has not been checked by a human linguist."
+    }
   },
   "lessons": {
     "title": "Lessons",

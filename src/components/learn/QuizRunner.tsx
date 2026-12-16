@@ -40,11 +40,20 @@ interface Props {
   quizKey: string;
 }
 
+/** Random event id; crypto.randomUUID is available in all supported browsers (secure context). */
+function newEventId(): string {
+  return `quiz:${globalThis.crypto.randomUUID()}`;
+}
+
 export function QuizRunner({ symbolIds, type = "mixed", count = 10, lessonId, quizKey }: Props) {
   const dict = useDict();
   const locale = useLocale();
   const [, dispatch] = useProgress();
   const [attempt, setAttempt] = useState(0);
+  // A unique id per attempt (A01-007/A01-009): repeated dispatches of the same attempt
+  // are deduplicated, while a new attempt, also after a reload, always counts.
+  // Created on first completion (not during render: prerendering forbids random values).
+  const eventIdRef = useRef<string | null>(null);
   const questions = useMemo<Question[]>(
     () => generateQuiz({ symbolIds, type, count, seed: seedFor(quizKey, attempt) }),
     [symbolIds, type, count, quizKey, attempt],
@@ -75,7 +84,7 @@ export function QuizRunner({ symbolIds, type = "mixed", count = 10, lessonId, qu
       const score = scoreQuiz(grades);
       dispatch({
         type: "quiz_completed",
-        id: `${quizKey}#${attempt}`,
+        id: (eventIdRef.current ??= newEventId()),
         lessonId,
         exerciseType: type,
         total: score.total,
@@ -89,6 +98,7 @@ export function QuizRunner({ symbolIds, type = "mixed", count = 10, lessonId, qu
 
   const restart = () => {
     setAttempt((a) => a + 1);
+    eventIdRef.current = null;
     setIndex(0);
     setGrades([]);
     setChosen(null);

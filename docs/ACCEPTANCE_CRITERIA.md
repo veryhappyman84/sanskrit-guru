@@ -65,6 +65,14 @@ Only observed results are recorded. CI evidence is added to the PR and the stage
 | A01-006 | Unreviewed content labelled; checklist exists; no fabricated review | `LINGUISTIC_REVIEW_CHECKLIST.md` |
 | — | All existing and new tests and all CI jobs pass | stage report |
 
+## Stage 02 — pre-sync findings
+
+| Item | Criterion | Evidence |
+| --- | --- | --- |
+| A01-007 | Lesson completion independent of the 100-result cap; every export re-importable | `progress.v2.test.ts` |
+| A01-008 | Same timestamp rule on load, import, replace and server; skew documented (5 min) | `progress.v2.test.ts`, LEV-19…21 |
+| A01-009 | Replayed events never apply twice, also concurrently | LEV-06…09, LEV-28, LEV-C1 |
+
 ## Out of scope
 
 Real AI calls, a cloud Supabase project, authentication, lessons, voice, gamification and the library.

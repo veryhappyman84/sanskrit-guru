@@ -5,6 +5,7 @@ import { renderWithLocale, resetBrowserState } from "@/components/test-utils";
 import { generateQuiz, seedFor } from "@/modules/devanagari/exercises";
 import { getLesson } from "@/modules/devanagari/lessons";
 import { PROGRESS_STORAGE_KEY } from "@/modules/devanagari/progress";
+import { __resetStoresForTests } from "@/components/providers/stores";
 import { QuizRunner } from "./QuizRunner";
 
 const lesson = getLesson("l03-velars")!;
@@ -98,5 +99,24 @@ describe("QuizRunner", () => {
     fireEvent.click(screen.getByRole("button", { name: "Try a new set" }));
     const second = generateQuiz({ symbolIds: lesson.symbolIds, type: "mixed", count: 1, seed: seedFor(key, 1) })[0]!;
     expect(screen.getByTestId("quiz")).toHaveAttribute("data-question-id", second.id);
+  });
+
+  it("repeating a lesson after a reload is recorded as a new attempt (A01-007)", () => {
+    const complete = () => {
+      renderWithLocale(<QuizRunner symbolIds={lesson.symbolIds} lessonId={lesson.id} quizKey={key} />);
+      for (const q of expected) {
+        fireEvent.click(screen.getAllByTestId("quiz-option").find((b) => b.getAttribute("data-option-id") === q.correctOptionId)!);
+        fireEvent.click(screen.getByTestId("quiz-next"));
+      }
+      cleanup();
+    };
+    complete();
+    __resetStoresForTests(); // simulates a page reload: storage kept, in-memory store recreated
+    complete();
+    const p = stored();
+    expect(p.quizResults).toHaveLength(2);
+    expect(new Set(p.quizResults.map((q: { id: string }) => q.id)).size).toBe(2);
+    expect(p.quizResults[0].id).toMatch(/^quiz:[0-9a-f-]{36}$/);
+    expect(p.lessonEvidence[lesson.id].quizId).toBe(p.quizResults[0].id);
   });
 });
