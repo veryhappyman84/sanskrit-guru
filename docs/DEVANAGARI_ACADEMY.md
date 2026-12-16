@@ -74,13 +74,25 @@ Keyboard: keys 1–4 choose an answer. Focus moves to the "next" button, so Ente
 - **Integrity (A01-001).** Each quiz result is validated: `correct ≤ total`, `score = round(correct / total × 100)`, total 1–50, known type, known lesson id with exactly 10 questions, ISO timestamp not in the future, mistakes consistent with the wrong answers. Impossible results are rejected; a result with an id already stored is ignored, so repeated submissions cannot inflate progress. Invalid stored results are dropped on load, with a notice ("repaired").
 - **Trust.** Local progress is **not trusted evidence of achievement**. Anyone can edit browser storage or craft a file. Future server-side XP, streaks or certificates must be computed from server-verified events, never from imported or local progress.
 
+### Version 2: durable lesson evidence (A01-007)
+
+`lessonEvidence: Record<lessonId, { source: "quiz", quizId, score, completedAt } | { source: "migrated_v1" }>`. The first passing attempt of a lesson is kept here and never trimmed, so the 100-result cap on `quizResults` cannot invalidate a completion, and every exported file can be imported again. `completedLessons` always equals the set of lessons with evidence. A version-1 document is upgraded on load and on import; a completion whose passing result had already been trimmed becomes `migrated_v1`.
+
+Quiz attempts carry a random event id (`quiz:<uuid>`): repeating the dispatch of one attempt changes nothing, and a new attempt always counts.
+
+### Timestamps (A01-008)
+
+`checkTimestamp()` is the single rule: ISO 8601 with offset, not before 2026-01-01, not later than now + 5 minutes (permitted clock skew between devices). The same rule is applied on local load, import, replace and, on the server, by `record_learning_event`.
+
 ### Export and import (A01-004)
 
 `src/modules/devanagari/progress-transfer.ts` and `ProgressBackup` on the progress page.
 
 ```json
-{ "format": "sanskrit-guru-progress", "formatVersion": 1, "exportedAt": "<ISO>", "progress": { "version": 1, … } }
+{ "format": "sanskrit-guru-progress", "formatVersion": 2, "exportedAt": "<ISO>", "progress": { "version": 2, … } }
 ```
+
+Files with `formatVersion: 1` (Stage 01.1) are still accepted and upgraded.
 
 - Export downloads `sanskrit-guru-progress-YYYY-MM-DD.json` (Blob, no network).
 - Import reads a local file (max 512 KB) and validates it strictly: format name, format version, the progress schema (no unknown keys, unique ids, known symbols and lessons, every completed lesson backed by a passing result) and no future dates. Errors: `too_large`, `not_json`, `wrong_format`, `unsupported_version`, `invalid_progress`, `future_timestamp`.

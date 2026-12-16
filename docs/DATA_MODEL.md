@@ -106,9 +106,27 @@ Supabase grants broad default privileges. The RLS migration **revokes all** priv
 - `review_guard` and `guard_profile` run as `SECURITY DEFINER`, so they keep working without client EXECUTE rights. `invoker_role()` reads `current_setting('role')`, which still reports the caller's role inside a definer function.
 - `content_editors()` treats revisions with `change_kind IS NULL` (written before Stage 00.1 attribution) as content edits, so legacy editors cannot review their own work. New revisions must carry `change_kind` and `initiator_type` (CHECK constraint, `NOT VALID` so legacy rows remain).
 
+### Learning events (A01-009)
+
+Migration `20261216000000_learning_events.sql`.
+
+| Table | Purpose | Client access |
+| --- | --- | --- |
+| `learning_events` | Every accepted event, keyed by (user_id, event_id); `outcome` = applied or stale | read own |
+| `learner_symbols` | learned / not learned, last writer by (occurred_at, event_id) | read own |
+| `learner_lessons` | durable lesson completion evidence (first passing attempt) | read own |
+| `learner_quiz_attempts` | quiz attempts with CHECKs (correct ≤ total, score, 10 questions for lessons) | read own |
+| `learner_symbol_stats` | mistakes, writing practice, flashcard box and reviews | read own |
+
+- The only write path is `record_learning_event(event_id, kind, epoch, occurred_at, payload)` (SECURITY DEFINER, `authenticated` only). It validates the payload and the timestamp (A01-008), takes a row lock on the learner's profile, and returns `applied`, `duplicate` or `stale`. Reusing an event id with different content raises 23505.
+- `profiles.progress_epoch` (not writable by clients) is incremented by a `progress_reset` event. Events from an older epoch are recorded as `stale` and not applied, so an offline device cannot bring back reset progress.
+- Flashcard boxes depend on order; they are applied in server arrival order (serialized per learner). Learned / not learned is order-independent (last writer by `occurred_at`).
+- Deleting the account (`auth.users`) cascades to all learning data.
+- Progress remains self-reported learning data, not evidence for certificates, rankings or rewards. No XP is written.
+
 ## Tests (`npm run db:verify`)
 
-The tests run on plain PostgreSQL 16 with stubs for Supabase's `auth.uid()`, `anon`, `authenticated` and `service_role`, and with Supabase-like default privileges. There are 114 checks: a fresh install with 108 checks — fixtures (1), A-001 (21), A-002 (48), server attribution SRV (12), curriculum order ORD (10), A-006 (5), SEC-021 (10), SEC-022 (1) — and an upgrade path (6, UPG-01…06) that applies the migrations up to `000200`, creates legacy revisions without `change_kind`, then applies the rest. They cover legitimate updates, escalation attempts, cross-user access, forged reviewer identity, self-review, editing verified content, publication rules, AI output immutability and revision history. They are run in CI by the `db-migrations` job.
+The tests run on plain PostgreSQL 16 with stubs for Supabase's `auth.uid()`, `anon`, `authenticated` and `service_role`, and with Supabase-like default privileges. There are 154 checks: a fresh install with 108 checks — fixtures (1), A-001 (21), A-002 (48), server attribution SRV (12), curriculum order ORD (10), A-006 (5), SEC-021 (10), SEC-022 (1) — learning events (39, LEV-01…32), a concurrency check (1, LEV-C1: 20 parallel sessions submit one event, exactly one applies) and an upgrade path (6, UPG-01…06) that applies the migrations up to `000200`, creates legacy revisions without `change_kind`, then applies the rest. They cover legitimate updates, escalation attempts, cross-user access, forged reviewer identity, self-review, editing verified content, publication rules, AI output immutability and revision history. They are run in CI by the `db-migrations` job.
 
 Limitation: this is not a real Supabase instance. The tests must be re-run against the real project in Stage 02 (OPEN_ISSUES).
 

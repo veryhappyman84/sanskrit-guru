@@ -20,7 +20,7 @@ How to record a result: for each item, write the reviewer's name, the date, the 
 
 - [ ] Each symbol's IAST follows the IAST convention used in TRANSLITERATION.md (ṛ ṝ ḷ ḹ, ṃ, ḥ, ṅ ñ ṭ ḍ ṇ, ś ṣ).
 - [ ] Anusvāra (ṃ) vs candrabindu (m̐) handling is correct and explained.
-- [ ] ॐ (oṃ) and its alternative spelling ओं are explained correctly.
+- [ ] ॐ (oṃ) and its alternative spelling ओं are explained correctly (symbol page note "One syllable, two spellings", added in Stage 02 and marked unreviewed).
 - [ ] Hiatus marking with the diaeresis (aï, aü) is correct.
 - [ ] Transliterator round-trips are correct for the reference word list.
 
